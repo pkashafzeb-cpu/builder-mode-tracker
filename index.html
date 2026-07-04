@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BUILDER MODE — Parkha Zeb</title>
+<meta name="theme-color" content="#0f1923">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BUILDER MODE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{
+  --bg:#0f1923;--bg2:#121b28;--card:#1a2332;--card2:#202c3f;
+  --purple:#a855f7;--blue:#3b82f6;--pink:#ec4899;--teal:#14b8a6;--amber:#f59e0b;--green:#10b981;
+  --text:#e2e8f0;--muted:#94a3b8;--muted2:#64748b;
+  --glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);
+  --r-lg:22px;--r-md:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--text);
+  background:var(--bg);overflow-x:hidden;min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 25% 30%,rgba(168,85,247,.13),transparent 32%),
+    radial-gradient(circle at 75% 22%,rgba(59,130,246,.12),transparent 30%),
+    radial-gradient(circle at 60% 80%,rgba(236,72,153,.09),transparent 30%),
+    radial-gradient(circle at 20% 85%,rgba(20,184,166,.08),transparent 28%);
+  animation:meshMove 26s ease-in-out infinite alternate;
+}
+@keyframes meshMove{
+  0%{transform:translate(0,0) rotate(0deg)}
+  50%{transform:translate(3%,-2%) rotate(2deg)}
+  100%{transform:translate(-3%,2%) rotate(-2deg)}
+}
+h1,h2,h3,h4,.sg{font-family:'Space Grotesk',sans-serif}
+.shell{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:26px 16px 180px}
+
+/* ---------- generic ---------- */
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--card);
+  border:1px solid var(--glass);border-radius:var(--r-lg);
+  box-shadow:0 20px 50px rgba(4,10,20,.45),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.kicker{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--purple);margin:0 0 8px}
+.sec-title{margin:0 0 8px;font-size:1.4rem;letter-spacing:-.02em}
+.sec-copy{margin:0;color:var(--muted);line-height:1.7}
+.btn{
+  font-family:'Space Grotesk',sans-serif;border:none;cursor:pointer;padding:12px 20px;border-radius:14px;
+  font-weight:600;font-size:.95rem;transition:transform .18s,box-shadow .18s,filter .18s;color:var(--text);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-grad{
+  background:linear-gradient(120deg,var(--purple),var(--blue) 55%,var(--pink));background-size:180% 180%;
+  color:#fff;box-shadow:0 10px 30px rgba(120,80,240,.35);animation:gradShift 6s ease infinite;
+}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass2)}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:38px 30px;margin-bottom:22px;opacity:0;animation:fadeUp .7s ease .05s forwards}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(168,85,247,.12),rgba(59,130,246,.1),rgba(236,72,153,.1),rgba(168,85,247,.12));
+  background-size:300% 300%;animation:gradShift 14s ease infinite;
+}
+#particles{position:absolute;inset:0;pointer-events:none}
+.hero-inner{position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+  background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.35);color:#d8b4fe;
+  font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;
+}
+.hero h1{
+  margin:0;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;font-weight:700;
+  background:linear-gradient(120deg,#fff 10%,#c4b5fd 45%,#93c5fd 70%,#f9a8d4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px rgba(168,85,247,.35));
+}
+.hero .tagline{margin:14px 0 4px;color:#c7d2fe;font-size:clamp(1rem,2vw,1.25rem);font-weight:600}
+.hero .sub{margin:0 0 20px;color:var(--muted);line-height:1.7;max-width:60ch}
+.owner-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:24px}
+.avatar{
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-family:'Space Grotesk';
+  background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;font-size:1.1rem;
+  box-shadow:0 0 0 3px rgba(168,85,247,.3),0 8px 24px rgba(168,85,247,.4);
+}
+.owner-name{font-weight:700;font-size:1.1rem}
+.owner-date{color:var(--muted);font-size:.92rem}
+.mega-track{
+  height:22px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--glass);
+  overflow:hidden;position:relative;box-shadow:inset 0 4px 14px rgba(0,0,0,.35);
+}
+.fill{
+  height:100%;width:0;border-radius:inherit;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,var(--purple),var(--blue),var(--pink),var(--purple));
+  background-size:300% 100%;animation:gradShift 5s linear infinite;
+  box-shadow:0 0 24px rgba(168,85,247,.45);transition:width .6s cubic-bezier(.22,1,.36,1);
+}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);animation:shimmer 2.6s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.mega-row{display:flex;align-items:center;gap:18px}
+.mega-pct{font-family:'Space Grotesk';font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;min-width:110px;
+  background:linear-gradient(120deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.stat-card{
+  padding:16px;border-radius:var(--r-md);background:rgba(255,255,255,.045);border:1px solid var(--glass);
+  transition:transform .2s,box-shadow .2s;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(80,60,200,.25)}
+.stat-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:8px}
+.stat-value{font-family:'Space Grotesk';font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* timer */
+.timer-chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--glass2);font-weight:600;font-size:.92rem}
+.timer-chip button{border:none;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:.8rem;font-family:'Space Grotesk'}
+
+/* ---------- week tabs ---------- */
+.week-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;opacity:0;animation:fadeUp .7s ease .15s forwards}
+.wtab{
+  position:relative;text-align:left;padding:16px 18px;border-radius:var(--r-md);cursor:pointer;
+  background:var(--card);border:1px solid var(--glass);transition:transform .2s,box-shadow .2s,border-color .2s;
+  color:var(--text);font-family:'Inter';overflow:hidden;
+}
+.wtab:hover{transform:translateY(-3px)}
+.wtab .wt-title{font-family:'Space Grotesk';font-weight:700;font-size:1.02rem;margin-bottom:4px}
+.wtab .wt-sub{color:var(--muted);font-size:.84rem}
+.wtab .wt-star{position:absolute;top:10px;right:12px;font-size:1rem;animation:starSpin 3s ease-in-out infinite}
+@keyframes starSpin{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.2)}}
+.wtab::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px;background:var(--wc,transparent);opacity:0;transition:opacity .2s;box-shadow:0 0 14px var(--wc)}
+.wtab.active{border-color:var(--wc);box-shadow:0 0 26px color-mix(in srgb,var(--wc) 30%,transparent)}
+.wtab.active::after{opacity:1}
+
+/* ---------- layout ---------- */
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;opacity:0;animation:fadeUp .7s ease .25s forwards}
+.side-col{display:flex;flex-direction:column;gap:20px;position:sticky;top:20px}
+.week-panel{padding:26px}
+.week-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.wk-track{height:14px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;margin:14px 0 6px;border:1px solid var(--glass)}
+.wk-fill{height:100%;border-radius:inherit;transition:width .5s ease;box-shadow:0 0 16px var(--wc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{
+  padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:600;
+  background:color-mix(in srgb,var(--wc) 14%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent);
+  color:color-mix(in srgb,var(--wc) 70%,#fff);
+}
+
+/* ---------- day cards ---------- */
+.days{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.day{
+  border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid var(--glass);
+  overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .3s;
+}
+.day:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(4,10,20,.4)}
+.day.done{border-color:rgba(245,183,66,.65);box-shadow:0 0 30px rgba(245,183,66,.18)}
+.day summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px}
+.day summary::-webkit-details-marker{display:none}
+.day-left{display:flex;align-items:center;gap:14px;min-width:0}
+.day-num{
+  width:54px;height:54px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;
+  font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;
+  background:color-mix(in srgb,var(--wc) 16%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent);
+  color:color-mix(in srgb,var(--wc) 65%,#fff);
+}
+.day-title{margin:0;font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-sub{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+.day-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.badge{padding:7px 12px;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.03em;white-space:nowrap;background:rgba(148,163,184,.12);color:var(--muted);border:1px solid var(--glass)}
+.badge.prog{background:rgba(245,158,11,.13);color:#fbbf24;border-color:rgba(245,158,11,.35);animation:pulseAmber 2s infinite}
+@keyframes pulseAmber{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.25)}50%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}
+.badge.comp{background:rgba(16,185,129,.14);color:#34d399;border-color:rgba(16,185,129,.4);box-shadow:0 0 16px rgba(16,185,129,.25)}
+.ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;position:relative;flex-shrink:0;
+  background:conic-gradient(var(--wc) calc(var(--p)*1%),rgba(255,255,255,.08) 0);transition:background .4s}
+.ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;z-index:1;font-size:.74rem;font-weight:700;font-family:'Space Grotesk'}
+.day-body{padding:0 18px 18px;display:grid;gap:12px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tsec{padding:14px;border-radius:var(--r-md);background:rgba(255,255,255,.03);border:1px solid var(--glass)}
+.tsec h4{margin:0 0 10px;font-size:.92rem}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.titem{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid transparent;transition:background .18s,border-color .18s;position:relative;overflow:hidden;
+}
+.titem:hover{border-color:var(--glass2)}
+.titem.done{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.22)}
+.titem label{display:flex;gap:12px;cursor:pointer;width:100%;align-items:flex-start}
+.titem input{position:absolute;opacity:0;pointer-events:none}
+.cb{
+  width:21px;height:21px;border-radius:7px;border:1.5px solid rgba(148,163,184,.5);background:rgba(255,255,255,.04);
+  flex-shrink:0;position:relative;margin-top:1px;transition:all .18s;
+}
+.titem input:checked+.cb{
+  background:linear-gradient(135deg,var(--purple),var(--blue));border-color:transparent;
+  box-shadow:0 0 14px rgba(139,92,246,.5);animation:pop .3s cubic-bezier(.34,1.8,.64,1);
+}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.titem input:checked+.cb::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800}
+.ttext{font-size:.88rem;line-height:1.55;color:#cbd5e1;word-break:break-word}
+.titem.done .ttext{color:var(--muted2);text-decoration:line-through}
+.ripple{position:absolute;border-radius:50%;background:rgba(168,85,247,.25);transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+.notes{padding:14px;border-radius:var(--r-md);background:rgba(255,255,255,.03);border:1px solid var(--glass)}
+.notes h4{margin:0 0 10px;font-size:.92rem;display:flex;justify-content:space-between}
+.notes .saved{font-size:.74rem;color:var(--green);opacity:0;transition:opacity .2s;font-family:'Inter'}
+.notes .saved.show{opacity:1}
+.notes textarea{
+  width:100%;min-height:96px;resize:vertical;border-radius:12px;padding:12px;font-family:'Inter';font-size:.9rem;
+  background:rgba(10,16,26,.7);border:1px solid var(--glass2);color:var(--text);outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.notes textarea:focus{border-color:rgba(168,85,247,.55);box-shadow:0 0 0 4px rgba(168,85,247,.14)}
+
+/* ---------- side ---------- */
+.side-card{padding:20px}
+.mini-weeks{display:grid;gap:10px;margin-top:12px}
+.mini-row{padding:12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--glass)}
+.mini-top{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:8px}
+.mini-track{height:9px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.mini-fill{height:100%;border-radius:inherit;transition:width .5s}
+.tips-stack{display:grid;gap:10px;margin-top:12px}
+.tip{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--glass);color:#cbd5e1;font-size:.88rem;line-height:1.6}
+
+/* ---------- skills ---------- */
+.skills-card{padding:26px;margin-top:22px;opacity:0;animation:fadeUp .7s ease .35s forwards}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.skill{
+  padding:12px 14px;border-radius:14px;font-size:.84rem;font-weight:600;text-align:center;
+  background:rgba(255,255,255,.03);border:1px solid var(--glass);color:var(--muted2);
+  transition:all .3s;position:relative;
+}
+.skill.lock::before{content:"🔒 ";opacity:.7}
+.skill.open{
+  color:#fff;border-color:rgba(168,85,247,.5);
+  background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(59,130,246,.18),rgba(236,72,153,.18));
+  box-shadow:0 0 18px rgba(168,85,247,.3);animation:skillPulse 2.4s ease-in-out infinite;
+}
+.skill.open::before{content:"✨ "}
+@keyframes skillPulse{0%,100%{box-shadow:0 0 12px rgba(168,85,247,.25)}50%{box-shadow:0 0 24px rgba(168,85,247,.45)}}
+
+/* ---------- share ---------- */
+.share-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;opacity:0;animation:fadeUp .7s ease .45s forwards}
+.share-card{padding:26px}
+.share-shot{
+  padding:26px;border-radius:var(--r-lg);position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#151f30,#1a2332 55%,#1d2440);border:1px solid rgba(168,85,247,.3);
+  box-shadow:0 0 40px rgba(168,85,247,.15);
+}
+.share-shot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(168,85,247,.2),transparent 40%),radial-gradient(circle at 15% 90%,rgba(59,130,246,.16),transparent 40%);pointer-events:none}
+.share-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;position:relative}
+.ss-box{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--glass)}
+.ss-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:6px}
+.ss-value{font-family:'Space Grotesk';font-size:1.3rem;font-weight:700}
+
+/* ---------- toasts / flash ---------- */
+.toasts{position:fixed;top:16px;right:16px;z-index:120;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{
+  padding:13px 16px;border-radius:14px;background:rgba(26,35,50,.96);border:1px solid rgba(168,85,247,.35);
+  color:var(--text);font-weight:600;font-size:.9rem;box-shadow:0 14px 40px rgba(0,0,0,.45);
+  max-width:min(340px,calc(100vw - 32px));animation:tIn .3s ease,tOut .3s ease 3.2s forwards;
+}
+@keyframes tIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes tOut{to{opacity:0;transform:translateX(16px)}}
+.flash{position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:110;pointer-events:none;opacity:0}
+.flash.go{animation:flashAnim .55s ease}
+@keyframes flashAnim{0%{opacity:0}25%{opacity:.7}100%{opacity:0}}
+
+/* ================= CHIBI CHARACTER ================= */
+.chibi-zone{position:fixed;right:22px;bottom:10px;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.bubble{
+  max-width:250px;padding:12px 15px;border-radius:16px 16px 4px 16px;position:relative;
+  background:rgba(26,35,50,.97);border:1px solid rgba(168,85,247,.4);color:var(--text);
+  font-size:.86rem;font-weight:600;line-height:1.55;box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 20px rgba(168,85,247,.15);
+  opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;margin-right:20px;
+}
+.bubble.show{opacity:1;transform:none}
+.bubble::after{content:"";position:absolute;bottom:-7px;right:22px;width:14px;height:14px;background:inherit;border-right:1px solid rgba(168,85,247,.4);border-bottom:1px solid rgba(168,85,247,.4);transform:rotate(45deg)}
+.tips-panel{
+  width:min(300px,calc(100vw - 40px));padding:18px;border-radius:18px;display:none;
+  background:rgba(22,30,45,.98);border:1px solid rgba(168,85,247,.35);box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.tips-panel.open{display:block;animation:fadeUp .3s ease}
+.tips-panel h4{margin:0 0 10px;font-size:.98rem}
+.tips-panel .tp-item{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid var(--glass);font-size:.84rem;line-height:1.55;color:#cbd5e1;margin-bottom:8px}
+
+/* live2d overlay + z-index taming */
+#live2d-widget{z-index:98!important;transition:transform .25s ease;transform-origin:50% 100%}
+#live2d-widget canvas,#live2dcanvas{z-index:98!important;pointer-events:none!important;transition:transform .25s ease;transform-origin:50% 100%}
+/* live2d walking bob (scroll) */
+.l2d-bob{animation:l2dBob .38s ease-in-out infinite}
+@keyframes l2dBob{0%,100%{margin-bottom:0}50%{margin-bottom:10px}}
+/* live2d IDLE: gentle floating/breathing */
+.l2d-idle{animation:l2dIdle 3.2s ease-in-out infinite}
+@keyframes l2dIdle{0%,100%{margin-bottom:0}50%{margin-bottom:7px}}
+/* live2d TALKING: quick chatty bobs */
+.l2d-talk{animation:l2dTalk .34s ease-in-out infinite}
+@keyframes l2dTalk{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}
+/* live2d SLEEPING: sits down low, slow breathing, dimmed */
+.l2d-sleep{animation:l2dSleep 3.6s ease-in-out infinite;filter:brightness(.72) saturate(.8)}
+@keyframes l2dSleep{0%,100%{margin-bottom:-46px}50%{margin-bottom:-42px}}
+/* live2d WAVING: friendly side-to-side rock */
+.l2d-wave{animation:l2dWave .6s ease-in-out 5}
+@keyframes l2dWave{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg) translateY(-6px)}70%{transform:rotate(6deg) translateY(-6px)}}
+/* floating emoji overlays near the character */
+.l2d-emote{position:fixed;z-index:100001;pointer-events:none;font-size:26px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));animation:emoteFloat 1.4s ease infinite;transform-origin:bottom center}
+@keyframes emoteFloat{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-8px) rotate(14deg)}}
+#l2dZzz{position:fixed;z-index:100001;pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#93c5fd;font-size:1.05rem;display:none;text-shadow:0 0 12px rgba(59,130,246,.5)}
+#l2dZzz.show{display:block;animation:zFloat 2.4s ease-in-out infinite}
+/* live2d celebration jump */
+.l2d-jump{animation:l2dJump .62s cubic-bezier(.36,1.7,.6,1) 2}
+.l2d-jump-big{animation:l2dJump .62s cubic-bezier(.36,1.7,.6,1) 4}
+@keyframes l2dJump{0%,100%{margin-bottom:0}45%{margin-bottom:36px}}
+/* open hands overlay */
+.l2d-hands{position:fixed;z-index:100001;pointer-events:none;transform:translate(-50%,-50%)}
+.l2d-hands span{position:absolute;left:0;top:0;font-size:30px;opacity:0;animation:handPop 1.5s ease forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.l2d-hands .hl{--tx:-52px;--rot:-28deg}
+.l2d-hands .hr{--tx:52px;--rot:28deg;transform:scaleX(-1)}
+.l2d-hands .hc{--tx:0px;--rot:0deg;font-size:24px;animation-delay:.12s}
+@keyframes handPop{
+  0%{transform:translate(0,6px) scale(.3) rotate(0);opacity:0}
+  25%{opacity:1}
+  55%{transform:translate(var(--tx),-34px) scale(1.3) rotate(var(--rot));opacity:1}
+  100%{transform:translate(var(--tx),-52px) scale(1) rotate(var(--rot));opacity:0}
+}
+.chibi-zone{z-index:100000}
+.toasts{z-index:100002}
+.flash{z-index:100001}
+
+/* audio unlock overlay */
+.unlock-overlay{position:fixed;inset:0;z-index:200000;display:flex;align-items:center;justify-content:center;background:rgba(10,16,28,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.unlock-overlay.hide{display:none}
+.unlock-btn{
+  font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;color:#fff;cursor:pointer;
+  padding:20px 38px;border:none;border-radius:22px;
+  background:linear-gradient(120deg,var(--purple),var(--blue) 55%,var(--pink));background-size:200% 200%;
+  animation:gradShift 4s ease infinite,unlockGlow 1.8s ease-in-out infinite;
+  box-shadow:0 0 40px rgba(168,85,247,.55),0 20px 60px rgba(0,0,0,.5);
+  transition:transform .2s;
+}
+.unlock-btn:hover{transform:scale(1.06)}
+@keyframes unlockGlow{0%,100%{box-shadow:0 0 26px rgba(168,85,247,.45),0 20px 60px rgba(0,0,0,.5)}50%{box-shadow:0 0 60px rgba(236,72,153,.65),0 20px 60px rgba(0,0,0,.5)}}
+.unlock-sub{position:absolute;margin-top:120px;color:var(--muted);font-size:.9rem;text-align:center;max-width:300px;line-height:1.6}
+
+/* is-talking: bouncy jitter on the live2d character */
+.is-talking{animation:isTalking .22s ease-in-out infinite!important}
+@keyframes isTalking{0%,100%{margin-bottom:0;transform:translateX(var(--l2dx,0)) scaleX(var(--l2dd,1)) rotate(0)}50%{margin-bottom:5px;transform:translateX(var(--l2dx,0)) scaleX(var(--l2dd,1)) rotate(1deg)}}
+
+/* voice settings panel */
+.voice-panel{width:min(280px,calc(100vw - 32px));padding:16px;border-radius:18px;display:none;background:rgba(22,30,45,.98);border:1px solid rgba(168,85,247,.35);box-shadow:0 20px 50px rgba(0,0,0,.5);margin-right:4px}
+.voice-panel.open{display:block;animation:fadeUp .3s ease}
+.voice-panel h4{margin:0 0 12px;font-size:.95rem}
+.voice-panel label{display:block;font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.voice-panel select{width:100%;background:rgba(10,16,26,.85);border:1px solid var(--glass2);border-radius:12px;padding:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:.84rem;outline:none;margin-bottom:12px}
+.voice-panel select:focus{border-color:rgba(168,85,247,.55)}
+.voice-row{display:flex;gap:8px}
+.voice-row button{flex:1;border:none;border-radius:12px;padding:10px;cursor:pointer;font-weight:700;font-family:'Space Grotesk',sans-serif;font-size:.84rem;color:#fff;transition:transform .15s}
+.voice-row button:hover{transform:translateY(-1px)}
+#vpMute{background:rgba(255,255,255,.1);border:1px solid var(--glass2)}
+#vpTest{background:linear-gradient(135deg,var(--purple),var(--blue))}
+
+/* assistant buttons */
+.assist-buttons{display:flex;gap:8px;margin-right:4px}
+.assist-buttons button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(168,85,247,.4);background:rgba(26,35,50,.96);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s}
+.assist-buttons button:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(168,85,247,.35)}
+
+/* chatbot panel */
+.chat-panel{width:min(340px,calc(100vw - 32px));height:440px;display:none;flex-direction:column;border-radius:18px;background:rgba(20,28,42,.98);border:1px solid rgba(168,85,247,.35);box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;margin-right:4px}
+.chat-panel.open{display:flex;animation:fadeUp .3s ease}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(120deg,rgba(168,85,247,.25),rgba(59,130,246,.2));font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem}
+.chat-head button{border:none;background:rgba(255,255,255,.12);color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer;font-weight:700}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 4px}
+.chat-chips button{border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.12);color:#d8b4fe;border-radius:999px;padding:6px 10px;font-size:.73rem;font-weight:600;cursor:pointer;transition:background .15s}
+.chat-chips button:hover{background:rgba(168,85,247,.25)}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cmsg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:.85rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.cmsg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--glass);color:#dbe4f3;border-bottom-left-radius:4px}
+.cmsg.me{align-self:flex-end;background:linear-gradient(135deg,rgba(168,85,247,.4),rgba(59,130,246,.35));color:#fff;border-bottom-right-radius:4px}
+.chat-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--glass)}
+.chat-form input{flex:1;min-width:0;background:rgba(10,16,26,.8);border:1px solid var(--glass2);border-radius:12px;padding:11px 12px;color:var(--text);outline:none;font-family:'Inter',sans-serif;font-size:.88rem}
+.chat-form input:focus{border-color:rgba(168,85,247,.55);box-shadow:0 0 0 3px rgba(168,85,247,.12)}
+.chat-form button{border:none;border-radius:12px;width:42px;cursor:pointer;font-size:1rem;color:#fff;flex-shrink:0}
+.chat-form button[type=submit]{background:linear-gradient(135deg,var(--purple),var(--blue))}
+#micBtn{background:rgba(255,255,255,.08);border:1px solid var(--glass2)}
+#micBtn.rec{background:rgba(236,72,153,.45);animation:pulseAmber 1s infinite}
+
+.chibi{position:relative;width:130px;height:215px;cursor:pointer;user-select:none;-webkit-user-select:none;background:transparent}
+.chibi *{position:absolute}
+.chibi-inner{inset:0;animation:idleBob 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes idleBob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-5px) scaleY(1.012)}}
+
+/* hair back */
+.hair-back{top:6px;left:13px;width:84px;height:96px;border-radius:46px 46px 34px 34px;
+  background:linear-gradient(160deg,#c084fc 0%,#a855f7 45%,#7c3aed 100%)}
+.hair-tail-l,.hair-tail-r{top:58px;width:20px;height:58px;border-radius:12px 12px 20px 20px;background:linear-gradient(180deg,#a855f7,#6d28d9);transform-origin:top center}
+.hair-tail-l{left:2px;animation:tailSway 3.4s ease-in-out infinite}
+.hair-tail-r{right:2px;animation:tailSway 3.4s ease-in-out infinite reverse}
+@keyframes tailSway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-5deg)}}
+/* face */
+.face{top:18px;left:22px;width:66px;height:58px;border-radius:32px 32px 30px 30px;background:linear-gradient(180deg,#ffe9dc,#ffdcc8)}
+/* bangs */
+.bangs{top:10px;left:18px;width:74px;height:30px;border-radius:38px 38px 12px 12px;background:linear-gradient(160deg,#c084fc,#9333ea);overflow:hidden}
+.bangs::before,.bangs::after{content:"";position:absolute;background:#8b5cf6;width:26px;height:24px;border-radius:0 0 16px 16px;top:12px}
+.bangs::before{left:8px;transform:rotate(-6deg)}
+.bangs::after{right:8px;transform:rotate(6deg)}
+.ahoge{top:-2px;left:48px;width:16px;height:18px;border:3px solid #a855f7;border-bottom:none;border-left:none;border-radius:0 14px 0 0;transform:rotate(-14deg);animation:ahogeWig 2.2s ease-in-out infinite}
+@keyframes ahogeWig{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-2deg)}}
+/* eyes */
+.eye{top:42px;width:14px;height:16px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 50% 36%,#7c3aed 0 34%,#312e81 70%,#1e1b4b 100%);overflow:visible;animation:blink 4.6s infinite}
+.eye.l{left:32px}.eye.r{left:62px}
+.eye::after{content:"";position:absolute;top:2px;left:3px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.95}
+.eye::before{content:"";position:absolute;bottom:1px;right:2px;width:3px;height:3px;border-radius:50%;background:#c4b5fd;opacity:.8}
+@keyframes blink{0%,45%,55%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+.blush{top:56px;width:10px;height:5px;border-radius:50%;background:rgba(244,114,182,.5)}
+.blush.l{left:27px}.blush.r{left:71px}
+/* mouth */
+.mouth{top:62px;left:50px;width:10px;height:5px;border-radius:0 0 10px 10px;background:#b95d54;transition:all .2s}
+.chibi.talking .mouth{animation:talk .28s ease-in-out infinite}
+@keyframes talk{0%,100%{height:3px;width:8px}50%{height:8px;width:10px;border-radius:50%}}
+.chibi.happy .mouth{width:14px;height:8px;left:48px;border-radius:0 0 14px 14px;background:#c2554b}
+/* body hoodie */
+.body{top:72px;left:26px;width:58px;height:46px;border-radius:20px 20px 16px 16px;background:linear-gradient(180deg,#334766,#26354d);overflow:hidden}
+.body::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:22px;height:10px;border-radius:0 0 12px 12px;background:#1f2c42}
+.hoodie-str{top:82px;width:3px;height:12px;background:#94a3b8;border-radius:2px}
+.hoodie-str.l{left:47px}.hoodie-str.r{left:60px}
+.body-emoji{top:88px;left:41px;width:28px;height:18px;font-size:13px;text-align:center;line-height:18px;z-index:3}
+/* arms */
+.arm{top:78px;width:15px;height:34px;border-radius:10px;background:linear-gradient(180deg,#33475f,#26354d);transform-origin:top center}
+.arm.l{left:15px;transform:rotate(12deg)}
+.arm.r{left:80px;transform:rotate(-12deg)}
+.hand{bottom:-4px;left:2px;width:11px;height:11px;border-radius:50%;background:#ffdcc8}
+.chibi.waving .arm.r{animation:wave .55s ease-in-out infinite;transform-origin:top center}
+@keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-170deg)}}
+/* legs */
+.leg{top:114px;width:15px;height:26px;border-radius:8px 8px 10px 10px;background:linear-gradient(180deg,#2d3d58,#22304a);transform-origin:top center}
+.leg.l{left:36px}.leg.r{left:59px}
+.shoe{bottom:-3px;left:-1px;width:17px;height:8px;border-radius:8px;background:#8b5cf6}
+/* walking */
+.chibi.walking .chibi-inner{animation:walkBob .42s ease-in-out infinite}
+@keyframes walkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.chibi.walking .leg.l{animation:stepL .42s ease-in-out infinite}
+.chibi.walking .leg.r{animation:stepR .42s ease-in-out infinite}
+@keyframes stepL{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+@keyframes stepR{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+.chibi.walking .arm.l{animation:stepR .42s ease-in-out infinite}
+.chibi.walking .arm.r{animation:stepL .42s ease-in-out infinite}
+/* celebrating */
+.chibi.celebrating .chibi-inner{animation:jump .5s cubic-bezier(.36,1.6,.6,1) infinite}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(-22px) rotate(4deg)}}
+.chibi.celebrating .arm.l{transform:rotate(150deg)}
+.chibi.celebrating .arm.r{transform:rotate(-150deg)}
+/* dance easter egg */
+.chibi.dancing .chibi-inner{animation:danceSpin .5s ease-in-out infinite}
+@keyframes danceSpin{0%,100%{transform:rotate(-9deg) translateY(0)}25%{transform:rotate(0deg) translateY(-14px)}50%{transform:rotate(9deg) translateY(0)}75%{transform:rotate(0deg) translateY(-14px)}}
+.chibi.dancing .arm.l{animation:wave .4s ease-in-out infinite}
+.chibi.dancing .arm.r{animation:wave .4s ease-in-out infinite reverse}
+/* sleeping */
+.chibi.sleeping .chibi-inner{animation:sleepBreath 3.4s ease-in-out infinite;transform:translateY(14px)}
+@keyframes sleepBreath{0%,100%{transform:translateY(14px) scale(1)}50%{transform:translateY(14px) scale(1.02,1.04)}}
+.chibi.sleeping .eye{animation:none;transform:scaleY(.06)}
+.chibi.sleeping .leg{height:14px;top:122px}
+.zzz{top:-8px;right:-4px;font-family:'Space Grotesk';font-weight:700;color:#93c5fd;font-size:.95rem;opacity:0;pointer-events:none}
+.chibi.sleeping .zzz{opacity:1;animation:zFloat 2.4s ease-in-out infinite}
+@keyframes zFloat{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .main-grid{grid-template-columns:1fr}
+  .side-col{position:static}
+  .share-wrap{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .stats-row,.week-tabs{grid-template-columns:1fr 1fr}
+  .sec-grid{grid-template-columns:1fr}
+  .hero{padding:26px 18px}
+  .day summary{flex-wrap:wrap}
+  .chibi-zone{right:10px}
+  .chibi{width:92px;height:126px;transform:scale(.86);transform-origin:bottom right}
+  .shell{padding-bottom:210px}
+}
+@media(max-width:480px){
+  .stats-row,.week-tabs{grid-template-columns:1fr}
+  .mega-row{flex-direction:column;align-items:stretch;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="toasts" id="toasts"></div>
+<div class="flash" id="flash"></div>
+
+<div class="unlock-overlay" id="unlockOverlay">
+  <button class="unlock-btn" id="unlockBtn" type="button">Start Journey 🔊</button>
+  <div class="unlock-sub">Click to enable Yui's voice — your browser needs one tap before audio can play ✨</div>
+</div>
+
+<main class="shell">
+  <!-- HERO -->
+  <section class="card hero">
+    <canvas id="particles"></canvas>
+    <div class="hero-inner">
+      <div class="hero-badge">⚡ 31-Day AI Builder Challenge</div>
+      <h1>BUILDER MODE</h1>
+      <p class="tagline">Building LLM, RAG &amp; AI Agent Applications</p>
+      <p class="sub">A gamified command center for your July sprint — ship 4 deployed AI projects, unlock 32 skills, and level up from Data Science student to AI Builder.</p>
+      <div class="owner-row">
+        <div class="avatar">PZ</div>
+        <div>
+          <div class="owner-name">PARKHA ZEB</div>
+          <div class="owner-date" id="todayDate">Today</div>
+        </div>
+        <div class="timer-chip">⏱️ <span id="timerDisplay">00:00:00</span> today <button id="timerBtn" type="button">Start</button></div>
+      </div>
+      <div class="mega-row">
+        <div class="mega-pct" id="overallPct">0%</div>
+        <div style="flex:1">
+          <div class="mega-track"><div class="fill" id="overallFill"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:.88rem;font-weight:600">
+            <span id="overallCount">0 / 0 tasks</span><span id="overallLeft">0 remaining</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label">📅 Days Completed</div><div class="stat-value"><span id="statDays">0</span>/31</div></div>
+        <div class="stat-card"><div class="stat-label">✅ Tasks Done</div><div class="stat-value"><span id="statTasks">0</span>/<span id="statTasksTotal">0</span></div></div>
+        <div class="stat-card"><div class="stat-label">🔥 Streak</div><div class="stat-value"><span id="statStreak">0</span> days</div></div>
+        <div class="stat-card"><div class="stat-label">🏆 Skills Unlocked</div><div class="stat-value"><span id="statSkills">0</span>/32</div></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-grad" id="shareBtnTop" type="button">📸 Share Progress</button>
+        <button class="btn btn-ghost" id="backupBtn" type="button">💾 Backup Progress</button>
+        <button class="btn btn-ghost" id="restoreBtn" type="button">📥 Restore</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">↺ Reset All</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK TABS -->
+  <nav class="week-tabs" id="weekTabs" aria-label="Weeks"></nav>
+
+  <!-- MAIN -->
+  <div class="main-grid">
+    <section class="card week-panel" id="weekPanel"></section>
+    <aside class="side-col">
+      <div class="card side-card">
+        <p class="kicker">🗓️ All Weeks</p>
+        <h3 class="sec-title" style="font-size:1.1rem">Progress overview</h3>
+        <div class="mini-weeks" id="miniWeeks"></div>
+      </div>
+      <div class="card side-card">
+        <p class="kicker">💡 Coach Tips</p>
+        <h3 class="sec-title" style="font-size:1.1rem">From your assistant</h3>
+        <div class="tips-stack" id="tipsStack"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="card skills-card">
+    <p class="kicker">🔓 Skills Unlocked</p>
+    <h2 class="sec-title">Your AI builder arsenal</h2>
+    <p class="sec-copy">Skills glow to life as you complete the days that teach them. Collect all 32.</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- SHARE -->
+  <section class="share-wrap">
+    <div class="share-shot" id="shareShot"></div>
+    <div class="card share-card">
+      <p class="kicker">📸 Share Progress</p>
+      <h2 class="sec-title">Post your journey</h2>
+      <p class="sec-copy">Screenshot the card on the left for LinkedIn, or copy a formatted text summary of your stats below. Build in public — recruiters love the receipts.</p>
+      <div class="hero-actions">
+        <button class="btn btn-grad" id="copyStats" type="button">📋 Copy Stats</button>
+      </div>
+      <div class="tip" style="margin-top:14px" id="shareCaption"></div>
+    </div>
+  </section>
+
+  <p style="text-align:center;color:var(--muted2);font-size:.86rem;margin-top:26px">
+    Built for PARKHA ZEB • ← → switch weeks • Space expands next day • Click Yui for tips • 💬 chatbot • 🔊 voice • 🎙️ speak to her 💜
+  </p>
+</main>
+
+<!-- ASSISTANT (Live2D) -->
+<div class="chibi-zone">
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head"><span>💬 Ask Yui — AI Chatbot</span><button id="chatClose" type="button">✕</button></div>
+    <div class="chat-chips" id="chatChips">
+      <button type="button" data-q="What's my progress?">📊 Progress</button>
+      <button type="button" data-q="What should I focus on today?">🎯 Today's focus</button>
+      <button type="button" data-q="Motivate me">💪 Motivate</button>
+      <button type="button" data-q="What is RAG?">📄 What is RAG?</button>
+      <button type="button" data-q="Summarize week 2">🗓️ Week 2</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" placeholder="Ask me anything..." autocomplete="off" />
+      <button type="button" id="micBtn" title="Speak your question">🎙️</button>
+      <button type="submit" title="Send">➤</button>
+    </form>
+  </div>
+  <div class="tips-panel" id="tipsPanel">
+    <h4>🌟 Yui's Corner</h4>
+    <div class="tp-item" id="tpTip"></div>
+    <div class="tp-item" id="tpFact"></div>
+    <div class="tp-item" id="tpQuote"></div>
+    <div class="tp-item" id="tpSkills"></div>
+  </div>
+  <div class="voice-panel" id="voicePanel">
+    <h4>🎤 Voice Settings</h4>
+    <label for="voiceSelect">Assistant voice</label>
+    <select id="voiceSelect"></select>
+    <button id="vpMotion" type="button" style="width:100%;margin-bottom:10px;border:1px solid rgba(59,130,246,.45);background:rgba(59,130,246,.14);color:#93c5fd;border-radius:12px;padding:11px;cursor:pointer;font-weight:700;font-family:'Space Grotesk',sans-serif;font-size:.84rem;transition:all .2s">🎬 Motion: Full</button>
+    <div class="voice-row">
+      <button id="vpMute" type="button">🔊 Mute</button>
+      <button id="vpTest" type="button">▶ Test</button>
+    </div>
+  </div>
+  <div class="bubble" id="bubble"></div>
+  <div class="assist-buttons">
+    <button id="voiceToggle" type="button" title="Voice settings">🎤</button>
+    <button id="chatToggle" type="button" title="Open chatbot">💬</button>
+  </div>
+  <div class="chibi" id="chibi" title="Hi! I'm Yui — click me for tips!"></div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const ROADMAP=[
+{week:1,color:'#a855f7',emoji:'🛠️',short:'Foundations',title:'Foundations + Project 1: AI Resume Analyzer',goal:'Get comfortable with Git, APIs, LLMs, and ship your first deployed project',
+ skills:['Git','GitHub','Python','VS Code','APIs','JSON','LLM APIs','Prompt Engineering','Streamlit','PDF Processing','Deployment'],
+ days:[
+ {day:1,title:'Setup & Git',s:{learn:['Install & configure VS Code','Set up Python virtual environment (venv)','Learn Git basics (init, add, commit, push, pull)','Learn .gitignore and why it matters','Understand environment variables (.env)'],build:['Create GitHub account (if needed)','Create organized GitHub profile README','Create repository structure for the challenge','Push first commit'],output:['GitHub profile is live and clean'],linkedin:['Write & post "Starting my AI Builder Blueprint journey" announcement']}},
+ {day:2,title:'LLM APIs 101',s:{learn:['What LLMs are (high-level)','How LLM APIs work','Tokens, temperature, context window, max_tokens','API keys & keeping them secret (.env files)','JSON structure','HTTP requests in Python (requests library)','Choose free API (Gemini / Groq / Hugging Face)'],build:['Simple command-line chatbot that calls an LLM API','Experiment with different temperatures and parameters'],output:['Working chatbot committed to GitHub with README']}},
+ {day:3,title:'Prompt Engineering',s:{learn:['Zero-shot prompting','Few-shot prompting','Role / system prompts','Structured output (asking for JSON)','Prompt formatting best practices','How temperature affects output'],build:['Prompt Playground — a small Streamlit app to test different prompts live'],output:['Commit to GitHub with screenshots of different prompt results']}},
+ {day:4,title:'Resume Analyzer Starts',s:{learn:['Reading PDF text in Python (pypdf or pdfplumber)','Streamlit file upload (st.file_uploader)','Structuring a simple app','Sending extracted text to LLM for analysis'],build:['Core flow — Upload resume → Extract text → Send to LLM → Display feedback'],output:['Working core application (even if rough)']}},
+ {day:5,title:'Finish Resume Analyzer Features',s:{learn:['Designing better prompts for structured feedback','Streamlit layout (columns, expanders, tabs)','Error handling (empty file, bad input)'],build:['Add skills-gap analysis feature','Add improvement suggestions feature','Improve and clean the UI','Handle edge cases'],output:['Feature-complete v1 of AI Resume Analyzer']}},
+ {day:6,title:'Deploy It Live 🚀',s:{learn:['Streamlit Community Cloud deployment','OR Hugging Face Spaces deployment','Managing secrets/API keys in the cloud','Creating requirements.txt'],build:['Deploy the Resume Analyzer','Test it works publicly','Fix any deployment bugs'],output:['LIVE public link that anyone can use 🎉']}},
+ {day:7,title:'Documentation Day',s:{learn:['How to write a professional README','How to create architecture diagrams (draw.io / Excalidraw)','How to record demo videos (Loom / OBS / ScreenToGif)','Markdown formatting'],build:['Write full README (description, problem, architecture, install, screenshots, tech stack, future work)','Create architecture diagram','Record 60-second demo video/GIF'],output:['Polished, professional GitHub repository'],linkedin:['Post "I built & deployed an AI Resume Analyzer" with demo + links'],extra:['Apply to 3-5 internships']}}
+]},
+{week:2,color:'#3b82f6',emoji:'📄',short:'RAG',title:'RAG System + Project 2: PDF Chatbot',goal:'Understand and ship a Retrieval-Augmented Generation system',
+ skills:['Embeddings','Semantic Search','Chunking','Vector Databases','ChromaDB','RAG'],
+ days:[
+ {day:8,title:'Embeddings & Semantic Search',s:{learn:['What embeddings are and why they matter','Vector representations of text','Cosine similarity','Why semantic search beats keyword search','Embedding models (free options)'],build:['Small script that embeds sentences and finds the most similar one','Experiment with different queries'],output:['Working similarity script committed to GitHub'],linkedin:['Post explaining "What are embeddings?" in simple terms']}},
+ {day:9,title:'Chunking & Vector Databases',s:{learn:['Why documents need chunking','Chunking strategies (fixed size, overlap, semantic)','What vector databases are','ChromaDB basics (local, simple)','FAISS as alternative'],build:['PDF ingestion pipeline — take a PDF → chunk it → embed chunks → store in ChromaDB'],output:['Working ingestion pipeline']}},
+ {day:10,title:'RAG Core Part 1',s:{learn:['The full RAG pipeline (retrieve → augment → generate)','How retrieval works with vector similarity','Constructing prompts with retrieved context'],build:['Upload → chunk → embed → store flow','Test retrieval — query returns relevant chunks'],output:['Working retrieval system']}},
+ {day:11,title:'RAG Core Part 2',s:{learn:['Combining retrieved chunks with LLM prompts','Managing context window limits','Response quality with different chunk sizes'],build:['Retrieve relevant chunks → feed to LLM → generate answer with sources','Full Q&A working end-to-end'],output:['Working RAG chatbot (core complete)']}},
+ {day:12,title:'Polish the PDF Chatbot',s:{learn:['Streamlit chat interface (st.chat_message, st.chat_input)','Displaying source citations','Session state for chat history'],build:['Add source citations in answers','Handle multiple PDFs','Improve chat UI','Add conversation history'],output:['Feature-complete PDF Chatbot']}},
+ {day:13,title:'Deploy RAG Chatbot',s:{learn:['Deploying apps with vector DB dependencies','Managing larger requirements','Testing deployed app'],build:['Deploy the PDF Chatbot','Get LIVE public link','Test with real documents'],output:['LIVE deployed RAG chatbot 🎉']}},
+ {day:14,title:'Docs + Content + Apply',s:{learn:['Creating RAG architecture diagrams','Explaining technical concepts simply'],build:['Write full README with RAG architecture diagram','Record demo video showing Q&A with a real PDF','Prepare internship applications'],output:['Polished repository + demo'],linkedin:['Post "What is RAG? I built a chatbot that answers from your own PDFs" with demo'],extra:['Apply to 5 internships']}}
+]},
+{week:3,color:'#ec4899',emoji:'🤖',short:'Agents',title:'AI Agents + Project 3: AI Research Assistant',goal:'Ship an agentic AI app — your standout portfolio piece and FYP seed',
+ skills:['AI Agents','Function Calling','Memory','Tool Use','Multi-step Reasoning'],
+ days:[
+ {day:15,title:'Agent Fundamentals',s:{learn:['What an AI agent is vs a chatbot','The Reason → Act → Observe loop','Function / tool calling','How agents decide which tool to use','Agent frameworks overview'],build:['A simple agent with 1 tool (calculator or web search)','Test the reasoning loop'],output:['Working simple agent committed to GitHub'],linkedin:['Post "What makes an AI agent different from a chatbot?"']}},
+ {day:16,title:'Tools & Memory',s:{learn:['Adding multiple tools to an agent','Conversation memory (short-term and long-term)','Multi-step reasoning chains','How agents handle errors'],build:['Add 2-3 tools to your agent','Add conversation memory','Test multi-step tasks'],output:['Multi-tool agent with memory']}},
+ {day:17,title:'Research Assistant Part 1',s:{learn:['Document search tool design','Summarization techniques','Building tool interfaces'],build:['Search functionality (search documents or web)','Summarization tool','Connect tools to agent'],output:['Agent can search and summarize']}},
+ {day:18,title:'Research Assistant Part 2',s:{learn:['Comparison and analysis prompts','Report generation templates','Structured output for reports'],build:['Compare tool (compare multiple sources)','Report generation tool','Format outputs cleanly'],output:['Agent can search → summarize → compare → generate reports']}},
+ {day:19,title:'Research Assistant Part 3',s:{learn:['Source citation in agent outputs','Export functionality','Error handling for agents'],build:['Add source citations','Add export to text/PDF','Polish the UI','Final testing and bug fixes'],output:['Complete v1 of AI Research Assistant']}},
+ {day:20,title:'Deploy the Agent',s:{learn:['Deploying agent-based applications','Managing multiple API dependencies','Testing agent deployment'],build:['Deploy the Research Assistant','Get LIVE public link','Test all tools work in production'],output:['LIVE deployed AI Research Assistant 🎉']}},
+ {day:21,title:'Docs + Content + Apply',s:{learn:['Documenting agentic systems','Creating agent architecture diagrams'],build:['Write full README with agent architecture diagram','Record demo video showing multi-step reasoning','Prepare applications'],output:['Polished repository + impressive demo video'],linkedin:['Post demo video of AI Research Assistant in action'],extra:['Apply to 5 internships']}}
+]},
+{week:4,color:'#14b8a6',emoji:'🚀',short:'Launch',title:'Machine Learning + Portfolio + Polish',goal:'Add ML depth, build portfolio website, polish everything, and launch your career',
+ skills:['Scikit-learn','Random Forest','XGBoost','Model Evaluation','FastAPI','Documentation','Architecture Diagrams','Portfolio','LinkedIn Branding'],
+ days:[
+ {day:22,title:'ML Part 1: Data & EDA',s:{learn:['Scikit-learn basics','Train/test split and why it matters','Exploratory Data Analysis (EDA)','Data cleaning techniques','Visualization for ML (distributions, correlations)'],build:['Load churn dataset','Clean and explore data','Create visualizations','Understand the features'],output:['Clean dataset + EDA notebook committed to GitHub']}},
+ {day:23,title:'ML Part 2: Train & Evaluate',s:{learn:['Feature engineering','Random Forest algorithm','XGBoost algorithm','Model evaluation metrics (precision, recall, F1, ROC-AUC)','Scikit-learn pipelines','Cross-validation'],build:['Feature engineering','Train Random Forest model','Train XGBoost model','Compare models','Generate evaluation report'],output:['Trained models with evaluation metrics']}},
+ {day:24,title:'Turn ML into App/API',s:{learn:['FastAPI basics (or Streamlit predictor UI)','Creating a /predict endpoint','Serving ML models','Input validation'],build:['Build prediction API or web interface','User inputs customer data → gets churn prediction with probability'],output:['Interactive ML application (not just a notebook!)']}},
+ {day:25,title:'Deploy ML Project',s:{learn:['Deploying ML models','Model serialization (joblib/pickle)','Production considerations'],build:['Deploy the ML application','Get LIVE public link','Test predictions'],output:['LIVE deployed ML predictor 🎉'],linkedin:['Post "From notebook to deployed ML API" with demo']}},
+ {day:26,title:'Portfolio Website',s:{learn:['GitHub Pages basics','Simple portfolio design','Showcasing projects effectively'],build:['1-page portfolio website','Link all 4 projects with screenshots + live demos + descriptions','Add bio and contact','Deploy on GitHub Pages'],output:['LIVE portfolio website URL 🎉']}},
+ {day:27,title:'Resume + LinkedIn Overhaul',s:{learn:['Writing impact-focused resume bullets','LinkedIn optimization for AI/DS roles','Using LinkedIn Featured section'],build:['Rewrite resume around your 4 projects','Optimize LinkedIn headline and about section','Fill Featured section with project demos','Update skills section'],output:['Professional resume + optimized LinkedIn profile']}},
+ {day:28,title:'GitHub Polish Day',s:{learn:['Repository best practices','Consistent documentation standards'],build:['Standardize ALL READMEs across 4 projects','Add screenshots + requirements.txt everywhere','Polish GitHub profile README','Ensure all live links work','Add topics/tags to repos'],output:['Professional, consistent GitHub portfolio']}},
+ {day:29,title:'Application Sprint Day 1',s:{build:['Apply to 10 targeted internships (quality over quantity)','Send 20 personalized LinkedIn connection requests','Customize cover letter template for AI roles'],output:['10 quality applications sent'],linkedin:['Post about your application journey or a technical insight']}},
+ {day:30,title:'Application Sprint Day 2',s:{build:['Comment thoughtfully on 5-10 AI/DS posts','Continue applications','Follow up on any responses','Engage with AI community'],output:['Active networking + more applications'],linkedin:['Recap post "My AI Builder Blueprint journey — 4 deployed projects" with all links']}},
+ {day:31,title:'Reflection & Planning',s:{build:['Fix anything broken across all projects','Write personal reflection','Plan August goals (Deep Learning + Data Mining)','Update tracker to 100%'],output:['Everything polished and working'],linkedin:["Reflection post — what you learned, what's next"]}}
+]}];
+
+const SKILLS=['Git','GitHub','Python','VS Code','APIs','JSON','HTTP','LLM APIs','Prompt Engineering','Streamlit','PDF Processing','Deployment','Embeddings','Semantic Search','Vector Databases','ChromaDB','RAG','Chunking','AI Agents','Function Calling','Memory','Tool Use','Multi-step Reasoning','Scikit-learn','Random Forest','XGBoost','Model Evaluation','FastAPI','Documentation','Architecture Diagrams','Portfolio','LinkedIn Branding'];
+const SKILL_DAYS={'Git':[1],'GitHub':[1],'Python':[2],'VS Code':[1],'APIs':[2],'JSON':[2],'HTTP':[2],'LLM APIs':[2],'Prompt Engineering':[3],'Streamlit':[3,4],'PDF Processing':[4],'Deployment':[6],'Embeddings':[8],'Semantic Search':[8],'Vector Databases':[9],'ChromaDB':[9],'RAG':[10,11],'Chunking':[9],'AI Agents':[15],'Function Calling':[15],'Memory':[16],'Tool Use':[16],'Multi-step Reasoning':[16,18],'Scikit-learn':[22],'Random Forest':[23],'XGBoost':[23],'Model Evaluation':[23],'FastAPI':[24],'Documentation':[7],'Architecture Diagrams':[7,14],'Portfolio':[26],'LinkedIn Branding':[27]};
+
+const CHEERS=['Nice one! 💪','That checkbox never stood a chance! ⚡','Ka-ching! XP earned! ✨','Builders build. You just did! 🔨','Another brick in the empire! 🏗️','Skill points +10! 🎮','Your future self is cheering! 📣','That was smooth! 🧈','Progress bar goes brrr! 📈','Recruiters felt a disturbance! 👀','Certified builder move! 🏅','One task closer to legend! 🌟','Momentum: ACTIVATED! 🚀','Chef\'s kiss on that one! 😙👌','Big brain energy! 🧠','Consistency looks good on you! 💜','Shipped-mindset detected! 📦'];
+const FACTS=['The "T" in GPT stands for Transformer — invented in 2017!','RAG lets an LLM answer from documents it was never trained on.','Embeddings turn meaning into geometry — similar text = nearby vectors.','ChromaDB can run entirely on your laptop — no server needed.','Temperature 0 makes LLMs almost deterministic. Great for JSON output!','An agent is just an LLM in a loop with tools and a goal.','Cosine similarity measures the angle between vectors, not distance.','XGBoost has won more Kaggle competitions than any other classic model.','Function calling lets LLMs output structured requests your code executes.','The context window is the LLM\'s short-term memory — tokens in, tokens out.','FastAPI auto-generates interactive API docs at /docs. Magic!','Chunk overlap prevents ideas from being split across chunk boundaries.'];
+const QUOTES=['"The best way to predict the future is to build it."','"You don\'t have to be great to start, but you have to start to be great."','"Shipped and imperfect beats perfect and private."','"Small daily improvements are the key to staggering long-term results."','"Discipline is choosing what you want most over what you want now."','"Every expert was once a beginner who refused to quit."'];
+const TIPS=['Do the hardest task first — momentum handles the rest.','Commit code before you feel "ready." Push daily.','A 60-second demo video is worth 1000 README words.','Write your LinkedIn post right after building — the excitement shows.','Stuck 30+ minutes? Rubber-duck it to Yui, then Google the error.','Deploy early. A live link fixes motivation instantly.'];
+
+/* ================= STATE ================= */
+const KEY='builder_mode_dark_parkha_v3';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');return{checks:s.checks||{},notes:s.notes||{},week:s.week||1,open:Array.isArray(s.open)?s.open:[1],visited:!!s.visited,timer:s.timer||{},unlocked:Array.isArray(s.unlocked)?s.unlocked:[],chat:Array.isArray(s.chat)?s.chat:[],voice:s.voice!==false,voiceName:s.voiceName||null,motion:s.motion||'full'}}catch(e){return{checks:{},notes:{},week:1,open:[1],visited:false,timer:{},unlocked:[],chat:[],voice:true,voiceName:null,motion:'full'}}}
+let S=load();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=ROADMAP.flatMap(w=>w.days.map(d=>({...d,w})));
+const DMAP=new Map(DAYS.map(d=>[d.day,d]));
+
+const tid=(d,k,i)=>`d${d}-${k}-${i}`;
+function dayTasks(d){const out=[];for(const[k,items]of Object.entries(d.s))items.forEach((t,i)=>out.push({id:tid(d.day,k,i),t,k}));return out}
+function dayStats(d){const ts=dayTasks(d);const done=ts.filter(x=>S.checks[x.id]).length;const total=ts.length;return{ts,done,total,pct:total?Math.round(done/total*100):0,started:done>0,complete:total>0&&done===total}}
+function weekStats(w){let t=0,d=0,dc=0;w.days.forEach(day=>{const s=dayStats(day);t+=s.total;d+=s.done;if(s.complete)dc++});return{total:t,done:d,pct:t?Math.round(d/t*100):0,daysComplete:dc,complete:dc===w.days.length}}
+function metrics(){let t=0,d=0,dc=0,started=[];DAYS.forEach(day=>{const s=dayStats(day);t+=s.total;d+=s.done;if(s.complete)dc++;started.push(s.started)});
+  let last=-1;started.forEach((v,i)=>{if(v)last=i});let streak=0;for(let i=last;i>=0;i--){if(started[i])streak++;else break}
+  return{total:t,done:d,pct:t?Math.round(d/t*100):0,daysComplete:dc,streak,left:t-d}}
+function unlockedSkills(){return SKILLS.filter(sk=>{const ds=SKILL_DAYS[sk]||[];return ds.length&&ds.every(n=>dayStats(DMAP.get(n)).complete)})}
+
+/* ================= CHIBI ================= */
+const chibi=$('chibi'),bubble=$('bubble');
+let chibiState='idle',bubbleTimer=null,typeTimer=null,stateTimer=null;
+function setChibi(st,ms){
+  chibi.classList.remove('walking','talking','celebrating','sleeping','waving','dancing','happy');
+  if(st!=='idle')chibi.classList.add(st);
+  chibiState=st;
+  clearTimeout(stateTimer);
+  if(ms)stateTimer=setTimeout(()=>setChibi('idle'),ms);
+  l2dState(st);
+  if(st==='celebrating')l2dCelebrate(false);
+  if(st==='dancing')l2dCelebrate(true);
+}
+
+/* mirror every state onto the Live2D character */
+const L2D_STATES=['l2d-idle','l2d-talk','l2d-sleep','l2d-wave'];
+let l2dZzz=null,l2dEmote=null;
+function ensureOverlays(){
+  if(!l2dZzz){l2dZzz=document.createElement('div');l2dZzz.id='l2dZzz';l2dZzz.textContent='z z Z';document.body.appendChild(l2dZzz)}
+}
+function placeNear(el,dx,dy,target){
+  const w=getL2D();if(!w)return;
+  const r=w.getBoundingClientRect();
+  target.style.left=(r.left+r.width*dx)+'px';
+  target.style.top=(r.top+r.height*dy)+'px';
+}
+function clearEmote(){if(l2dEmote){l2dEmote.remove();l2dEmote=null}}
+function showEmote(emoji,ms){
+  clearEmote();
+  l2dEmote=document.createElement('div');
+  l2dEmote.className='l2d-emote';
+  l2dEmote.textContent=emoji;
+  document.body.appendChild(l2dEmote);
+  placeNear(getL2D(),0.05,0.18,l2dEmote);
+  if(ms)setTimeout(clearEmote,ms);
+}
+function l2dState(st){
+  ensureOverlays();
+  if(l2dZzz)l2dZzz.classList.remove('show');
+  clearEmote();
+  M.sleeping=(st==='sleeping');
+  if(st==='sleeping'){
+    const el=getL2D();
+    if(el){l2dZzz.classList.add('show');placeNear(el,0.72,0.1,l2dZzz)}
+  }else if(st==='waving'){
+    M.waveUntil=performance.now()+2600;
+    showEmote('👋',3200);
+  }
+}
+
+/* ===== Live2D motion engine =====
+   ONE requestAnimationFrame loop composes ONE transform string.
+   No CSS keyframes touch this element → nothing can conflict or snap. */
+const M={x:0,targetX:0,dir:1,talking:false,sleeping:false,waveUntil:0,celebrateUntil:0,celebrateBig:false};
+let l2dEl=null,l2dHomeTimer=null;
+function getL2D(){
+  if(l2dEl&&document.contains(l2dEl))return l2dEl;
+  l2dEl=document.getElementById('live2d-widget')||document.getElementById('live2dcanvas')||document.querySelector('#live2d-widget canvas');
+  if(l2dEl){l2dEl.style.transition='none';l2dEl.style.willChange='transform'}
+  return l2dEl;
+}
+function motionOn(){return S.motion!=='calm'}
+(function l2dLoop(){
+  const el=getL2D();
+  if(el){
+    if(!motionOn()){
+      el.style.transform='';el.style.filter='';        /* Calm: pure native Live2D animation */
+    }else{
+      const now=performance.now(),t=now/1000;
+      let y=0,rot=0,filter='';
+      /* smooth walk toward target (eased — no snapping) */
+      const dx=M.targetX-M.x;
+      const walking=Math.abs(dx)>1.5;
+      if(walking){
+        M.x+=dx*0.07;                                  /* gentle ease toward target */
+        M.dir=dx<0?-1:1;
+        y-=Math.abs(Math.sin(t*6.5))*4;                /* soft step bounce */
+      }else{M.x=M.targetX;M.dir+= (1-M.dir)*0.1}       /* settle facing forward */
+      if(M.sleeping){
+        y=30+Math.sin(t*1.5)*2;                        /* sits low, slow breathing */
+        filter='brightness(.78) saturate(.85)';
+      }else{
+        y+=Math.sin(t*1.8)*2.5;                        /* idle breathing bob */
+        if(M.talking)y+=Math.sin(t*12)*1.4;            /* tiny talk jitter */
+        if(now<M.waveUntil)rot=Math.sin(t*8)*3.5;      /* friendly wave rock */
+        if(now<M.celebrateUntil){                      /* springy celebration hops */
+          const amp=M.celebrateBig?22:12;
+          y-=Math.abs(Math.sin(t*(M.celebrateBig?6.5:5.5)))*amp;
+        }
+      }
+      el.style.transform=`translate(${M.x.toFixed(1)}px,${y.toFixed(1)}px) scaleX(${(M.dir<0?-1:1)}) rotate(${rot.toFixed(2)}deg)`;
+      el.style.filter=filter;
+    }
+  }
+  requestAnimationFrame(l2dLoop);
+})();
+window.addEventListener('scroll',()=>{
+  if(!motionOn())return;
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const frac=Math.min(1,Math.max(0,window.scrollY/max));
+  const range=Math.min(innerWidth-190,640);
+  M.targetX=-frac*range;              /* walks along the bottom as you scroll */
+  clearTimeout(l2dHomeTimer);
+  l2dHomeTimer=setTimeout(()=>{M.targetX=0},800);  /* scroll stopped → stroll home */
+},{passive:true});
+function l2dCelebrate(big){
+  const el=getL2D();if(!el)return;
+  if(motionOn()){M.celebrateBig=big;M.celebrateUntil=performance.now()+(big?2400:1200)}
+  const r=el.getBoundingClientRect();
+  /* she throws confetti from her hands */
+  if(typeof confetti==='function'){
+    const hx=(r.left+r.width/2)/innerWidth,hy=(r.top+r.height*0.3)/innerHeight;
+    confetti({particleCount:big?60:30,spread:big?100:70,startVelocity:38,angle:75,origin:{x:hx,y:hy},colors:['#a855f7','#3b82f6','#ec4899','#14b8a6','#f59e0b']});
+    confetti({particleCount:big?60:30,spread:big?100:70,startVelocity:38,angle:105,origin:{x:hx,y:hy},colors:['#a855f7','#3b82f6','#ec4899','#14b8a6','#f59e0b']});
+  }
+  const hands=document.createElement('div');
+  hands.className='l2d-hands';
+  hands.style.left=(r.left+r.width/2)+'px';
+  hands.style.top=(r.top+r.height*0.3)+'px';
+  hands.innerHTML='<span class="hl">🖐️</span><span class="hr">🖐️</span><span class="hc">'+(big?'🎉':'✨')+'</span>';
+  document.body.appendChild(hands);
+  setTimeout(()=>hands.remove(),1600);
+}
+function speak(text,ms=4200){
+  clearTimeout(bubbleTimer);clearInterval(typeTimer);
+  bubble.classList.add('show');bubble.textContent='';
+  chibi.classList.add('talking','happy');
+  speakVoice(text);
+  M.talking=true;
+  let i=0;
+  typeTimer=setInterval(()=>{
+    bubble.textContent=text.slice(0,++i);
+    if(i>=text.length){
+      clearInterval(typeTimer);chibi.classList.remove('talking');
+      if(!speechSynthesis.speaking)M.talking=false; /* voice handler clears it otherwise */
+    }
+  },22);
+  bubbleTimer=setTimeout(()=>{bubble.classList.remove('show');chibi.classList.remove('happy')},ms+text.length*22);
+}
+function progressMsg(p){
+  if(p===100)return "YOU DID IT! You're an AI Builder now! 👑🎉";
+  if(p>=91)return "ONE MORE PUSH! You're SO close! 🎯";
+  if(p>=71)return "Legend status loading... 🏆";
+  if(p>=51)return "Unstoppable! Recruiters will notice! 👀";
+  if(p>=31)return "Halfway hero! Look at you go! ⚡";
+  if(p>=16)return "You're building momentum! 🔥";
+  if(p>=1)return "Great start! Keep pushing! 💪";
+  return "Day 1 energy! Let's go! ✨";
+}
+/* walk on scroll */
+let scrollT=null;
+window.addEventListener('scroll',()=>{
+  if(chibiState==='sleeping')setChibi('idle');
+  if(!chibi.classList.contains('celebrating')&&!chibi.classList.contains('dancing')){
+    chibi.classList.add('walking');
+    clearTimeout(scrollT);
+    scrollT=setTimeout(()=>chibi.classList.remove('walking'),350);
+  }
+  poke();
+},{passive:true});
+/* idle → facts, sleep */
+let lastAct=Date.now(),factShown=false;
+function poke(){lastAct=Date.now();factShown=false;if(chibiState==='sleeping')setChibi('idle')}
+['mousemove','keydown','click','touchstart'].forEach(e=>window.addEventListener(e,poke,{passive:true}));
+setInterval(()=>{
+  const idle=Date.now()-lastAct;
+  if(idle>120000&&chibiState!=='sleeping'){setChibi('sleeping');bubble.classList.remove('show')}
+  else if(idle>30000&&!factShown&&chibiState!=='sleeping'){factShown=true;speak('💡 '+FACTS[Math.floor(Math.random()*FACTS.length)],6000)}
+},5000);
+/* click: tips panel + easter egg */
+let clicks=[],tipsOpen=false;
+chibi.addEventListener('click',()=>{
+  const now=Date.now();clicks=clicks.filter(t=>now-t<2600);clicks.push(now);
+  if(clicks.length>=10){clicks=[];setChibi('dancing',4200);speak("SECRET DANCE UNLOCKED! You found my easter egg! 🕺💜",4500);burst(1.2);return}
+  tipsOpen=!tipsOpen;
+  $('tipsPanel').classList.toggle('open',tipsOpen);
+  if(tipsOpen){
+    $('tpTip').textContent='🌱 Tip: '+TIPS[Math.floor(Math.random()*TIPS.length)];
+    $('tpFact').textContent='🤖 Fact: '+FACTS[Math.floor(Math.random()*FACTS.length)];
+    $('tpQuote').textContent='💬 '+QUOTES[Math.floor(Math.random()*QUOTES.length)];
+    $('tpSkills').textContent=`🏆 Skills unlocked so far: ${unlockedSkills().length} / 32`;
+    speak('Here are your goodies for today! 🎁',3000);
+  }
+});
+
+/* ================= CONFETTI ================= */
+function burst(scale=1){
+  if(typeof confetti!=='function')return;
+  const r=chibi.getBoundingClientRect();
+  const origin={x:(r.left+r.width/2)/innerWidth,y:r.top/innerHeight};
+  confetti({particleCount:70*scale,spread:75,origin,colors:['#a855f7','#3b82f6','#ec4899','#14b8a6','#f59e0b']});
+}
+function bigCelebrate(){
+  if(typeof confetti!=='function')return;
+  const end=Date.now()+1200;
+  (function frame(){
+    confetti({particleCount:6,angle:60,spread:60,origin:{x:0},colors:['#a855f7','#3b82f6','#ec4899']});
+    confetti({particleCount:6,angle:120,spread:60,origin:{x:1},colors:['#14b8a6','#f59e0b','#ec4899']});
+    if(Date.now()<end)requestAnimationFrame(frame);
+  })();
+  $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');
+}
+
+/* ================= RENDER ================= */
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('toasts').appendChild(el);setTimeout(()=>el.remove(),3700)}
+function countUp(el,to,suffix=''){
+  const from=parseInt(el.dataset.v||'0'),dur=500,t0=performance.now();
+  el.dataset.v=to;
+  function step(t){const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)))+suffix;if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+
+function renderHero(){
+  const m=metrics();
+  countUp($('overallPct'),m.pct,'%');
+  $('overallFill').style.width=m.pct+'%';
+  $('overallCount').textContent=`${m.done} / ${m.total} tasks`;
+  $('overallLeft').textContent=`${m.left} remaining`;
+  countUp($('statDays'),m.daysComplete);
+  countUp($('statTasks'),m.done);
+  $('statTasksTotal').textContent=m.total;
+  countUp($('statStreak'),m.streak);
+  countUp($('statSkills'),unlockedSkills().length);
+}
+function renderTabs(){
+  $('weekTabs').innerHTML=ROADMAP.map(w=>{
+    const s=weekStats(w);
+    return`<button class="wtab ${S.week===w.week?'active':''}" style="--wc:${w.color}" data-wk="${w.week}" type="button">
+      ${s.complete?'<span class="wt-star">⭐</span>':''}
+      <div class="wt-title">Week ${w.week} ${w.emoji} ${w.short}</div>
+      <div class="wt-sub">${s.pct}% • ${s.daysComplete}/${w.days.length} days</div></button>`;
+  }).join('');
+}
+function renderMini(){
+  $('miniWeeks').innerHTML=ROADMAP.map(w=>{
+    const s=weekStats(w);
+    return`<div class="mini-row"><div class="mini-top"><span>W${w.week} ${w.emoji} ${esc(w.short)}</span><span>${s.pct}%</span></div>
+    <div class="mini-track"><div class="mini-fill" style="width:${s.pct}%;background:${w.color};box-shadow:0 0 10px ${w.color}"></div></div></div>`;
+  }).join('');
+}
+function renderTips(){
+  const m=metrics();
+  const next=DAYS.find(d=>!dayStats(d).complete);
+  const arr=[];
+  if(next){const s=dayStats(next);const rem=s.ts.filter(x=>!S.checks[x.id])[0];
+    arr.push(`🎯 Next: Day ${next.day} — ${next.title}`);
+    if(rem)arr.push(`▶️ Start with: ${rem.t}`);
+  }else arr.push('🏁 100% done. Absolute legend.');
+  arr.push(m.streak?`🔥 ${m.streak}-day streak. Protect it!`:'🌱 One task today starts the streak.');
+  arr.push('💡 '+TIPS[Math.floor(Math.random()*TIPS.length)]);
+  $('tipsStack').innerHTML=arr.map(t=>`<div class="tip">${esc(t)}</div>`).join('');
+}
+const SEC_META={learn:['📚','Learn'],build:['🔨','Build'],output:['✅','Output'],linkedin:['📱','LinkedIn'],extra:['✨','Extra']};
+function renderWeek(){
+  const w=ROADMAP.find(x=>x.week===S.week)||ROADMAP[0];
+  const ws=weekStats(w);
+  $('weekPanel').style.setProperty('--wc',w.color);
+  $('weekPanel').innerHTML=`
+    <div class="week-head">
+      <div>
+        <p class="kicker" style="color:${w.color}">${w.emoji} Week ${w.week}</p>
+        <h2 class="sec-title">${esc(w.title)}</h2>
+        <p class="sec-copy">${esc(w.goal)}</p>
+      </div>
+      <div style="text-align:right;color:var(--muted);font-weight:600;font-size:.9rem">${ws.pct}%<br>${ws.done}/${ws.total} tasks</div>
+    </div>
+    <div class="wk-track"><div class="wk-fill" style="--wc:${w.color};width:${ws.pct}%;background:linear-gradient(90deg,${w.color},${w.color}cc)"></div></div>
+    <div class="tags" style="--wc:${w.color}">${w.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <div class="days" style="--wc:${w.color}">${w.days.map(renderDay).join('')}</div>`;
+}
+function renderDay(d){
+  const s=dayStats(d);
+  const badge=s.complete?'<span class="badge comp">✅ COMPLETED</span>':s.started?'<span class="badge prog">⚡ In Progress</span>':'<span class="badge">Not Started</span>';
+  const open=S.open.includes(d.day);
+  const secs=Object.keys(d.s).map(k=>{
+    const[emoji,label]=SEC_META[k]||['📌',k];
+    return`<div class="tsec"><h4>${emoji} ${label}</h4><ul class="tlist">${d.s[k].map((t,i)=>{
+      const id=tid(d.day,k,i),ck=!!S.checks[id];
+      return`<li class="titem ${ck?'done':''}"><label><input type="checkbox" data-id="${id}" data-day="${d.day}" ${ck?'checked':''}><span class="cb"></span><span class="ttext">${esc(t)}</span></label></li>`;
+    }).join('')}</ul></div>`;
+  }).join('');
+  return`<details class="day ${s.complete?'done':''}" data-day="${d.day}" ${open?'open':''}>
+    <summary>
+      <div class="day-left"><div class="day-num">${d.day}</div>
+        <div style="min-width:0"><h3 class="day-title">${esc(d.title)}</h3><p class="day-sub">${s.done}/${s.total} tasks</p></div></div>
+      <div class="day-right">${badge}<div class="ring" style="--p:${s.pct}"><span>${s.pct}%</span></div></div>
+    </summary>
+    <div class="day-body">
+      <div class="sec-grid">${secs}</div>
+      <div class="notes"><h4>📝 Notes <span class="saved" id="sv${d.day}">✓ saved</span></h4>
+      <textarea data-note="${d.day}" placeholder="Journal wins, blockers, ideas...">${esc(S.notes[d.day]||'')}</textarea></div>
+    </div></details>`;
+}
+function renderSkills(){
+  const un=unlockedSkills();
+  const fresh=un.filter(s=>!S.unlocked.includes(s));
+  fresh.forEach(s=>toast(`🔓 Skill unlocked: ${s}!`));
+  S.unlocked=un;save();
+  $('skillsGrid').innerHTML=SKILLS.map(s=>`<div class="skill ${un.includes(s)?'open':'lock'}">${esc(s)}</div>`).join('');
+}
+function renderShare(){
+  const m=metrics(),un=unlockedSkills().length;
+  const wk=ROADMAP.map(w=>`W${w.week} ${weekStats(w).pct}%`).join(' · ');
+  $('shareShot').innerHTML=`
+    <p class="kicker" style="position:relative">⚡ BUILDER MODE — PROGRESS REPORT</p>
+    <h2 class="sec-title" style="position:relative;font-size:1.7rem;background:linear-gradient(120deg,#fff,#c4b5fd,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent">PARKHA ZEB</h2>
+    <p class="sec-copy" style="position:relative">Building LLM, RAG &amp; AI Agent Applications</p>
+    <div class="mega-track" style="margin-top:16px;position:relative"><div class="fill" style="width:${m.pct}%"></div></div>
+    <div class="share-stats">
+      <div class="ss-box"><div class="ss-label">Overall</div><div class="ss-value">${m.pct}%</div></div>
+      <div class="ss-box"><div class="ss-label">Days</div><div class="ss-value">${m.daysComplete}/31</div></div>
+      <div class="ss-box"><div class="ss-label">Streak</div><div class="ss-value">${m.streak} 🔥</div></div>
+      <div class="ss-box"><div class="ss-label">Skills</div><div class="ss-value">${un}/32</div></div>
+    </div>
+    <p class="sec-copy" style="margin-top:14px;position:relative;font-size:.85rem">${wk}</p>`;
+  $('shareCaption').textContent=shareText();
+}
+function shareText(){
+  const m=metrics(),un=unlockedSkills().length;
+  return`⚡ BUILDER MODE — my 31-day AI Builder challenge\n\n📊 Progress: ${m.pct}%\n📅 Days completed: ${m.daysComplete}/31\n✅ Tasks done: ${m.done}/${m.total}\n🔥 Streak: ${m.streak} days\n🏆 Skills unlocked: ${un}/32\n\nBuilding LLM, RAG & AI Agent applications — in public. 🚀\n#AI #BuildInPublic #RAG #AIAgents #MachineLearning`;
+}
+function renderAll(){renderHero();renderTabs();renderMini();renderTips();renderWeek();renderSkills();renderShare()}
+
+/* ================= EVENTS ================= */
+$('weekTabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-wk]');if(!b)return;
+  S.week=+b.dataset.wk;save();renderAll();
+});
+$('weekPanel').addEventListener('toggle',e=>{
+  const d=e.target;if(!(d instanceof HTMLDetailsElement))return;
+  const n=+d.dataset.day;const set=new Set(S.open);
+  d.open?set.add(n):set.delete(n);S.open=[...set];save();
+},true);
+$('weekPanel').addEventListener('change',e=>{
+  const t=e.target;if(!(t instanceof HTMLInputElement)||!t.dataset.id)return;
+  const dayN=+t.dataset.day,d=DMAP.get(dayN),w=d.w;
+  const dayBefore=dayStats(d).complete,weekBefore=weekStats(w).complete,pctBefore=metrics().pct;
+  S.checks[t.dataset.id]=t.checked;save();
+  /* ripple */
+  const item=t.closest('.titem');
+  if(item&&t.checked){const r=document.createElement('span');r.className='ripple';r.style.cssText='left:10px;top:10px;width:40px;height:40px';item.appendChild(r);setTimeout(()=>r.remove(),520)}
+  renderAll();
+  const dayAfter=dayStats(d).complete,weekAfter=weekStats(w).complete,m=metrics();
+  if(t.checked&&!dayAfter){speak(CHEERS[Math.floor(Math.random()*CHEERS.length)],2600);setChibi('celebrating',900)}
+  if(!dayBefore&&dayAfter){setChibi('celebrating',2600);speak('Another day CRUSHED! 🔥',3600);burst();toast(`🎉 Day ${dayN} complete!`)}
+  if(!weekBefore&&weekAfter){setChibi('dancing',3600);speak("WHOLE WEEK DONE! You're incredible! 🌟",4200);bigCelebrate();toast(`🏆 Week ${w.week} complete!`)}
+  if(pctBefore<100&&m.pct===100){setChibi('dancing',5000);speak(progressMsg(100),6000);bigCelebrate();burst(1.5)}
+});
+$('weekPanel').addEventListener('input',e=>{
+  const t=e.target;if(!(t instanceof HTMLTextAreaElement)||!t.dataset.note)return;
+  S.notes[t.dataset.note]=t.value;save();
+  const sv=$('sv'+t.dataset.note);
+  if(sv){sv.classList.add('show');clearTimeout(sv._t);sv._t=setTimeout(()=>sv.classList.remove('show'),900)}
+});
+$('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset ALL progress, notes and timer? This cannot be undone.'))return;
+  S={checks:{},notes:{},week:1,open:[1],visited:true,timer:{},unlocked:[]};save();renderAll();
+  updateTimerUI();speak('Fresh start! Day 1 energy! ✨',3600);toast('↺ Progress reset.');
+});
+function copyStats(){navigator.clipboard?.writeText(shareText()).then(()=>{toast('📋 Stats copied — paste on LinkedIn!');speak('Stats copied! Go flex on LinkedIn! 😎',3200)}).catch(()=>toast('Copy failed — select the caption text manually.'))}
+$('copyStats').addEventListener('click',copyStats);
+$('shareBtnTop').addEventListener('click',()=>{document.querySelector('.share-wrap').scrollIntoView({behavior:'smooth'});speak('Screenshot that card — you earned it! 📸',3200)});
+
+/* keyboard: arrows for weeks, space to open next incomplete day */
+window.addEventListener('keydown',e=>{
+  if(e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement)return;
+  if(e.key==='ArrowRight'){S.week=Math.min(4,S.week+1);save();renderAll()}
+  else if(e.key==='ArrowLeft'){S.week=Math.max(1,S.week-1);save();renderAll()}
+  else if(e.key===' '){e.preventDefault();
+    const w=ROADMAP.find(x=>x.week===S.week);
+    const next=w.days.find(d=>!dayStats(d).complete)||w.days[0];
+    const set=new Set(S.open);set.has(next.day)?set.delete(next.day):set.add(next.day);S.open=[...set];save();renderAll();
+    document.querySelector(`[data-day="${next.day}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
+
+/* ================= TIMER ================= */
+let timerRunning=false,timerInt=null;
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function todaySecs(){return S.timer[todayKey()]||0}
+function fmt(s){const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return`${h}:${m}:${x}`}
+function updateTimerUI(){$('timerDisplay').textContent=fmt(todaySecs());$('timerBtn').textContent=timerRunning?'Pause':'Start'}
+$('timerBtn').addEventListener('click',()=>{
+  timerRunning=!timerRunning;
+  if(timerRunning){timerInt=setInterval(()=>{S.timer[todayKey()]=todaySecs()+1;if(todaySecs()%15===0)save();updateTimerUI()},1000);speak('Focus mode ON! I\'m watching you work! 👀⏱️',3200)}
+  else{clearInterval(timerInt);save();speak('Break time! Stretch those builder muscles! 🧘',3000)}
+  updateTimerUI();
+});
+
+/* ================= PARTICLES ================= */
+(function(){
+  const cv=$('particles'),ctx=cv.getContext('2d');let W,H,pts=[];
+  function size(){const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}
+  size();window.addEventListener('resize',size);
+  for(let i=0;i<42;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.5,s:Math.random()*.16+.04,o:Math.random()*.5+.15,hue:[268,217,330][i%3]});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.y-=p.s/100;if(p.y<-.02)p.y=1.02;
+      ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r,0,7);
+      ctx.fillStyle=`hsla(${p.hue},85%,72%,${p.o})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ================= ANIME VOICE (free Web Speech API) ================= */
+let voices=[],audioUnlocked=false;
+function loadVoices(){
+  voices=speechSynthesis.getVoices();
+  populateVoiceSelect();
+}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+
+/* THE "ANIME" VOICE HACK: prefer cute female / Japanese voices */
+function pickAnimeVoice(){
+  if(!voices.length)return null;
+  /* user's manual choice wins */
+  if(S.voiceName){const v=voices.find(x=>x.name===S.voiceName);if(v)return v}
+  const prefs=[
+    /* Japanese voices can't pronounce English text properly, so default to
+       the cutest CLEAN English voices — high pitch supplies the anime feel */
+    v=>/google uk english female/i.test(v.name),
+    v=>/google/i.test(v.name)&&/female/i.test(v.name)&&v.lang.startsWith('en'),
+    v=>/samantha|victoria|jenny|aria|zira/i.test(v.name),
+    v=>/natural/i.test(v.name)&&/female|jenny|aria|sonia|libby|maisie/i.test(v.name),
+    v=>/female/i.test(v.name)&&v.lang.startsWith('en'),
+    v=>/google us english/i.test(v.name),
+    v=>/female/i.test(v.name),
+    v=>v.lang.startsWith('en'),
+  ];
+  for(const p of prefs){const v=voices.find(p);if(v)return v}
+  return voices[0]; /* final fallback */
+}
+
+/* Japanese voice for anime interjections (pronounced perfectly by ja-JP engines) */
+function pickJaVoice(){
+  return voices.find(v=>/google/i.test(v.name)&&v.lang.replace('_','-').toLowerCase().startsWith('ja'))
+    ||voices.find(v=>v.lang.replace('_','-').toLowerCase().startsWith('ja'))||null;
+}
+/* real Japanese anime exclamations — a ja-JP voice says these natively & cutely */
+const JA_INTERJECTIONS=['やったー！','すごい！','がんばって！','えへへ','ねえねえ！','いくよー！','おっけー！','ファイト！','かわいい！','よし！'];
+
+/* per-engine tuning: every TTS engine distorts differently at high pitch.
+   These values are the "sweet spot" for each family — cute but never glitchy. */
+function tuneForVoice(v){
+  if(!v)return{pitch:1.2,rate:0.95};
+  const n=v.name.toLowerCase();
+  /* Google (Chrome desktop) — very tolerant, cleanest at moderate-high pitch */
+  if(n.includes('google'))return{pitch:1.4,rate:0.95};
+  /* Microsoft "Natural"/Online neural voices (Edge) — ignore extreme pitch but 1.25 adds brightness cleanly */
+  if(n.includes('natural')||n.includes('online'))return{pitch:1.25,rate:1.0};
+  /* Classic Microsoft desktop voices (Zira, David, Mark, Hazel...) — robotic above ~1.2 */
+  if(n.includes('microsoft'))return{pitch:1.15,rate:0.92};
+  /* Apple voices (macOS/iOS: Samantha, Victoria, Karen, Moira, Tessa...) — clean up to ~1.3 */
+  if(/samantha|victoria|karen|moira|tessa|allison|ava|susan|fiona|kyoko|o-?ren/.test(n))return{pitch:1.3,rate:0.95};
+  /* Apple generic (identified by voiceURI style) */
+  if((v.voiceURI||'').includes('com.apple'))return{pitch:1.3,rate:0.95};
+  /* Android system TTS — crackles above ~1.2 */
+  if(n.includes('android')||n.includes('samsung'))return{pitch:1.2,rate:0.95};
+  /* eSpeak (Linux/Firefox fallback) — already sharp; keep pitch near neutral */
+  if(n.includes('espeak')||n.includes('+f')||n.includes('mbrola'))return{pitch:1.05,rate:0.9};
+  /* Japanese voices — naturally bright; small lift is enough */
+  if(v.lang&&v.lang.toLowerCase().startsWith('ja'))return{pitch:1.25,rate:0.95};
+  /* unknown engine — safe middle ground */
+  return{pitch:1.2,rate:0.95};
+}
+let pendingSpeak=null,keepAlive=null,currentUtter=null;
+function stopTalkAnim(){
+  M.talking=false;
+  chibi.classList.remove('talking');
+  clearInterval(keepAlive);keepAlive=null;
+}
+function speakVoice(text){
+  try{
+    if(!S.voice||!('speechSynthesis'in window)||!audioUnlocked)return;
+    const clean=String(text).replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}\u{200D}👑]/gu,'').replace(/\s+/g,' ').trim();
+    if(!clean)return;
+    /* refresh voices if the list was empty (Chrome loads them async) */
+    if(!voices.length)voices=speechSynthesis.getVoices();
+    speechSynthesis.cancel();          /* stop anything currently playing */
+    clearTimeout(pendingSpeak);
+    /* Chrome bug: speak() right after cancel() gets swallowed — wait a tick */
+    pendingSpeak=setTimeout(()=>{
+      try{
+        /* 1) ANIME TONE: a short real-Japanese exclamation first (ja-JP voice says it perfectly) */
+        const jv=pickJaVoice();
+        if(jv&&Math.random()<0.75){
+          const j=new SpeechSynthesisUtterance(JA_INTERJECTIONS[Math.floor(Math.random()*JA_INTERJECTIONS.length)]);
+          j.voice=jv;j.lang=jv.lang;j.pitch=1.35;j.rate=1.05;j.volume=1;
+          j.onstart=()=>{
+            M.talking=true;
+            chibi.classList.add('talking');
+          };
+          speechSynthesis.speak(j);
+        }
+        /* 2) the actual message in a clear English anime voice (queued after) */
+        const u=new SpeechSynthesisUtterance(clean);
+        currentUtter=u;                /* keep reference so GC can't kill audio mid-speech */
+        const v=pickAnimeVoice();if(v)u.voice=v;
+        const t=tuneForVoice(v);u.pitch=t.pitch;u.rate=t.rate;       /* per-engine safe tuning */
+        u.volume=1;
+        u.onstart=()=>{
+          M.talking=true;
+          chibi.classList.add('talking');
+          /* Chrome bug: long speech pauses after ~15s unless resumed */
+          clearInterval(keepAlive);
+          keepAlive=setInterval(()=>{
+            if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume()}
+            else if(!speechSynthesis.speaking)stopTalkAnim();
+          },10000);
+        };
+        u.onend=()=>stopTalkAnim();
+        u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')console.warn('TTS:',e.error);stopTalkAnim()};
+        speechSynthesis.resume();      /* in case engine is stuck paused */
+        speechSynthesis.speak(u);
+      }catch(err){console.warn('TTS failed:',err);stopTalkAnim()}
+    },60);
+  }catch(err){console.warn('TTS failed:',err)}
+}
+
+/* voice settings panel */
+function populateVoiceSelect(){
+  const sel=$('voiceSelect');if(!sel)return;
+  const cur=pickAnimeVoice();
+  sel.innerHTML='<option value="">✨ Auto (anime pick)</option>'+voices.map(v=>
+    `<option value="${esc(v.name)}" ${S.voiceName===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})${cur&&cur.name===v.name&&!S.voiceName?' ⭐':''}</option>`
+  ).join('');
+}
+$('voiceSelect').addEventListener('change',e=>{
+  S.voiceName=e.target.value||null;save();
+  /* let the engine settle after a voice switch before test-speaking */
+  speechSynthesis.cancel();
+  setTimeout(()=>speak("How do I sound now? Kawaii enough? 🎀",3200),250);
+});
+function updateVoiceBtn(){
+  $('vpMute').textContent=S.voice?'🔇 Mute':'🔊 Unmute';
+  $('voiceToggle').textContent=S.voice?'🎤':'🔇';
+}
+$('voiceToggle').addEventListener('click',()=>{
+  const p=$('voicePanel');p.classList.toggle('open');
+  if(p.classList.contains('open')){populateVoiceSelect();$('tipsPanel').classList.remove('open');tipsOpen=false;openChat(false)}
+});
+$('vpMute').addEventListener('click',()=>{
+  S.voice=!S.voice;save();updateVoiceBtn();
+  if(S.voice)speak('Voice on! Now you can hear me cheering for you! 🎀',3400);
+  else{speechSynthesis.cancel();stopTalkAnim();toast('🔇 Assistant voice muted')}
+});
+$('vpTest').addEventListener('click',()=>speak("Testing, testing! Let's build something amazing today! ✨",3600));
+
+/* ===== Motion toggle: Full / Calm ===== */
+function updateMotionBtn(){
+  const b=$('vpMotion');
+  b.textContent=S.motion==='calm'?'🎬 Motion: Calm (native only)':'🎬 Motion: Full';
+  b.style.background=S.motion==='calm'?'rgba(59,130,246,.35)':'rgba(59,130,246,.14)';
+}
+$('vpMotion').addEventListener('click',()=>{
+  S.motion=S.motion==='calm'?'full':'calm';save();updateMotionBtn();
+  if(S.motion==='calm'){M.targetX=0;M.x=0;toast('🎬 Calm mode — only her natural Live2D animation');speak('Calm mode! I\'ll sit here gracefully~ ✨',3000)}
+  else{toast('🎬 Full motion — walking, bouncing & celebrating!');speak('Full motion mode! Watch me go! 🎀',3000)}
+});
+
+/* BROWSER AUDIO UNLOCK */
+function unlockAudio(){
+  audioUnlocked=true;
+  try{ /* play a silent utterance to unlock the speech engine */
+    speechSynthesis.resume();
+    const s=new SpeechSynthesisUtterance('hi');s.volume=0;s.rate=2;speechSynthesis.speak(s);
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){const ctx=new AC();const o=ctx.createOscillator();const g=ctx.createGain();g.gain.value=0;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.01)}
+  }catch(e){}
+  $('unlockOverlay').classList.add('hide');
+  loadVoices();
+  setTimeout(()=>speak("Hi there! I'm ready to build with you!",4000),300);
+}
+$('unlockBtn').addEventListener('click',unlockAudio);
+
+/* ================= CHATBOT ================= */
+const chatPanel=$('chatPanel'),chatMsgs=$('chatMsgs');
+function addMsg(role,text,persist=true){
+  const el=document.createElement('div');
+  el.className='cmsg '+(role==='bot'?'bot':'me');
+  el.textContent=text;
+  chatMsgs.appendChild(el);
+  chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  if(persist){S.chat.push({role,text});if(S.chat.length>40)S.chat=S.chat.slice(-40);save()}
+}
+function botReply(text){
+  addMsg('bot',text);
+  speakVoice(text);
+  chibi.classList.add('talking');setTimeout(()=>chibi.classList.remove('talking'),1400);
+}
+const KNOWLEDGE=[
+ {re:/what is rag|explain rag|rag\?/i,a:"RAG = Retrieval-Augmented Generation 📄\n\n1️⃣ Chunk your documents\n2️⃣ Embed chunks into vectors\n3️⃣ Store in a vector DB (ChromaDB)\n4️⃣ On a question: retrieve similar chunks\n5️⃣ Feed them + the question to the LLM\n\nResult: answers grounded in YOUR documents, with sources. That's your Week 2 project!"},
+ {re:/embedding/i,a:"Embeddings turn text into vectors of numbers where similar meanings sit close together 🧭\n\nThat lets you compare meaning with cosine similarity — the foundation of semantic search and RAG. You'll build this on Day 8!"},
+ {re:/agent|function calling|tool/i,a:"An AI agent = LLM + tools + a loop 🤖\n\nIt Reasons → Acts (calls a tool) → Observes the result → repeats until the goal is done. Function calling is how the LLM asks your code to run a tool. Week 3 is all about this!"},
+ {re:/chunk/i,a:"Chunking splits big documents into smaller pieces so they fit in context and retrieve precisely ✂️\n\nCommon strategies: fixed size, overlap (prevents ideas being cut in half), and semantic chunking. Covered on Day 9."},
+ {re:/vector (db|database)|chroma|faiss/i,a:"Vector databases store embeddings and find the most similar ones fast 🗄️\n\nChromaDB is perfect to start — it runs locally with zero setup. FAISS is a strong alternative. Day 9 material!"},
+ {re:/prompt/i,a:"Prompt engineering essentials ✍️\n• Zero-shot: just ask\n• Few-shot: show examples\n• Role/system prompts: set behavior\n• Ask for JSON for structured output\n• Lower temperature = more consistent\n\nYou'll build a Prompt Playground on Day 3!"},
+ {re:/git(hub)?(?!.*polish)/i,a:"Git basics: init → add → commit → push 🌱\n\nCommit small and often, write clear messages, use .gitignore for .env and venv folders, and NEVER commit API keys. Day 1 covers all of it."},
+ {re:/deploy|streamlit cloud|hugging ?face/i,a:"Deployment 🚀: Streamlit Community Cloud or Hugging Face Spaces are free and simple.\n\nChecklist: requirements.txt, secrets in the platform's secret manager (never in code), then test the public link. Days 6, 13, 20, 25!"},
+ {re:/fastapi|api endpoint/i,a:"FastAPI lets you serve your ML model as an API ⚡\n\nMake a /predict endpoint, validate input with Pydantic, and check the free auto-docs at /docs. That's Day 24."},
+ {re:/xgboost|random forest|scikit|machine learning|ml/i,a:"Week 4 ML flow 🌲: EDA → clean → feature engineering → train Random Forest & XGBoost → evaluate with precision, recall, F1 and ROC-AUC → serve it as an app. Notebook to product!"},
+ {re:/streamlit/i,a:"Streamlit = fastest way to turn Python scripts into web apps 🎨\n\nKey pieces you'll use: st.file_uploader, st.chat_message / st.chat_input, columns, tabs, and session_state for chat history."},
+ {re:/token|temperature|context window/i,a:"LLM knobs 🎛️\n• Tokens: chunks of text (~4 chars each)\n• Temperature: 0 = focused/consistent, 1+ = creative\n• Context window: max tokens the model can 'see' at once\n• max_tokens: caps the response length"},
+ {re:/internship|apply|job|recruit/i,a:"Application strategy 💼: quality over quantity. Lead with your 4 deployed projects + live links. Days 29-30 are your sprint: 10 targeted applications, 20 personalized connection requests, and thoughtful engagement on AI posts."},
+ {re:/linkedin|post/i,a:"LinkedIn tips 📱: post right after you build (the excitement shows), lead with the demo GIF/video, explain ONE concept simply, and always drop the live link. Your roadmap has a post scheduled almost every milestone day!"},
+];
+function chatReply(input){
+  const q=input.toLowerCase();
+  const m=metrics();
+  const wkMatch=q.match(/week\s*([1-4])/);
+  if(wkMatch){
+    const w=ROADMAP[+wkMatch[1]-1],s=weekStats(w);
+    return`${w.emoji} Week ${w.week}: "${w.title}"\nGoal: ${w.goal}\n\nProgress: ${s.pct}% (${s.done}/${s.total} tasks, ${s.daysComplete}/${w.days.length} days)\n\n${w.days.map(d=>`• Day ${d.day}: ${d.title}${dayStats(d).complete?' ✅':''}`).join('\n')}`;
+  }
+  if(/progress|how (am i|far)|percent|stats/.test(q)){
+    return`📊 Your stats:\n• Overall: ${m.pct}% (${m.done}/${m.total} tasks)\n• Days completed: ${m.daysComplete}/31\n• Streak: ${m.streak} days 🔥\n• Skills unlocked: ${unlockedSkills().length}/32\n\n${ROADMAP.map(w=>`Week ${w.week}: ${weekStats(w).pct}%`).join(' · ')}\n\n${progressMsg(m.pct)}`;
+  }
+  if(/focus|today|next|what should i|start/.test(q)){
+    const next=DAYS.find(d=>!dayStats(d).complete);
+    if(!next)return"Everything is 100% complete! 👑 Time to celebrate, reflect, and plan August. You're officially an AI Builder!";
+    const s=dayStats(next),rem=s.ts.filter(x=>!S.checks[x.id]).slice(0,4);
+    return`🎯 Focus on Day ${next.day}: ${next.title} (${s.done}/${s.total} done)\n\nNext steps:\n${rem.map((r,i)=>`${i+1}. ${r.t}`).join('\n')}\n\nOne checkbox at a time — you've got this! 💪`;
+  }
+  if(/streak/.test(q))return`🔥 Current streak: ${m.streak} day${m.streak===1?'':'s'} with at least one task done. ${m.streak?'Protect the chain!':'Complete one task today to start it!'}`;
+  if(/skill/.test(q)){const un=unlockedSkills();return`🏆 Skills unlocked: ${un.length}/32\n\n${un.length?un.join(', '):'None yet — complete Day 1 to unlock Git, GitHub and VS Code!'}`}
+  if(/motivat|tired|hard|give up|boost|stuck/.test(q))return`${QUOTES[Math.floor(Math.random()*QUOTES.length)]}\n\n${progressMsg(m.pct)}\n\nRemember: shipped beats perfect. Just do the next checkbox — momentum will carry the rest. 💜`;
+  if(/fact|fun/.test(q))return'🤖 '+FACTS[Math.floor(Math.random()*FACTS.length)];
+  if(/tip|advice/.test(q))return'💡 '+TIPS[Math.floor(Math.random()*TIPS.length)];
+  if(/voice|mute|sound/.test(q))return`My voice is currently ${S.voice?'ON 🔊':'OFF 🔇'}. Use the ${S.voice?'🔊':'🔇'} button next to me to toggle it!`;
+  if(/reset/.test(q))return'To reset all progress, use the "↺ Reset All" button in the hero section. Careful — it wipes everything!';
+  if(/hello|^hi\b|hey|salam|assalam/.test(q))return`Hey Parkha! 👋 ${progressMsg(m.pct)}\n\nAsk me about your progress, today's focus, any week, or AI concepts like RAG, agents, embeddings...`;
+  if(/thank/.test(q))return"You're so welcome! Now back to building! 🔨💜";
+  for(const k of KNOWLEDGE)if(k.re.test(q))return k.a;
+  return"I can help with:\n• 📊 \"What's my progress?\"\n• 🎯 \"What should I focus on today?\"\n• 🗓️ \"Summarize week 3\"\n• 🤖 AI concepts: RAG, embeddings, agents, chunking, prompts, deployment, FastAPI...\n• 💪 \"Motivate me\" / \"Give me a tip\"";
+}
+function openChat(open){
+  chatPanel.classList.toggle('open',open);
+  if(open){
+    $('tipsPanel').classList.remove('open');tipsOpen=false;
+    if(!chatMsgs.children.length){
+      S.chat.forEach(msg=>addMsg(msg.role,msg.text,false));
+      if(!S.chat.length)botReply("Hi Parkha! I'm Yui, your AI assistant 💜 Ask me about your progress, what to focus on, or any AI concept — RAG, agents, embeddings, deployment... anything!");
+    }
+    setTimeout(()=>$('chatInput').focus(),150);
+  }
+}
+$('chatToggle').addEventListener('click',()=>openChat(!chatPanel.classList.contains('open')));
+$('chatClose').addEventListener('click',()=>openChat(false));
+$('chatForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('chatInput').value.trim();if(!v)return;
+  addMsg('me',v);$('chatInput').value='';
+  setTimeout(()=>botReply(chatReply(v)),350);
+});
+$('chatChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;
+  addMsg('me',b.dataset.q);
+  setTimeout(()=>botReply(chatReply(b.dataset.q)),350);
+});
+
+/* speech-to-text mic */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;
+  let listening=false;
+  $('micBtn').addEventListener('click',()=>{
+    if(listening){rec.stop();return}
+    try{rec.start();listening=true;$('micBtn').classList.add('rec');speak("I'm listening! 🎙️",2000)}catch(e){}
+  });
+  rec.onresult=e=>{
+    const t=e.results[0][0].transcript;
+    $('chatInput').value=t;
+    addMsg('me',t);
+    setTimeout(()=>botReply(chatReply(t)),350);
+  };
+  rec.onend=()=>{listening=false;$('micBtn').classList.remove('rec')};
+  rec.onerror=()=>{listening=false;$('micBtn').classList.remove('rec');toast('🎙️ Mic unavailable — type instead!')};
+}else{$('micBtn').style.display='none'}
+
+/* ================= PWA: dynamic manifest + icon (installable app) =================
+   CUSTOM ICON: upload any square image named  icon.png  next to index.html in your
+   repo and it becomes the app icon automatically. No icon.png → fallback "B" tile. */
+(function(){
+  function fallbackIcon(){
+    const c=document.createElement('canvas');c.width=c.height=512;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,512,512);
+    g.addColorStop(0,'#a855f7');g.addColorStop(.55,'#3b82f6');g.addColorStop(1,'#ec4899');
+    x.fillStyle='#0f1923';x.fillRect(0,0,512,512);
+    x.fillStyle=g;
+    x.beginPath();x.roundRect(48,48,416,416,96);x.fill();
+    x.fillStyle='#fff';x.font='bold 230px "Space Grotesk",sans-serif';
+    x.textAlign='center';x.textBaseline='middle';x.fillText('B',256,276);
+    return c.toDataURL('image/png');
+  }
+  function installManifest(iconData){
+    try{
+      const manifest={
+        name:'BUILDER MODE — Parkha Zeb',
+        short_name:'BUILDER MODE',
+        description:'31-day AI Builder challenge tracker',
+        start_url:location.href.split('#')[0],
+        scope:location.href.replace(/[^/]*$/,''),
+        display:'standalone',
+        orientation:'portrait',
+        background_color:'#0f1923',
+        theme_color:'#0f1923',
+        icons:[{src:iconData,sizes:'512x512',type:'image/png',purpose:'any maskable'}]
+      };
+      const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+      const link=document.createElement('link');
+      link.rel='manifest';link.href=URL.createObjectURL(blob);
+      document.head.appendChild(link);
+      const apple=document.createElement('link');
+      apple.rel='apple-touch-icon';apple.href=iconData;
+      document.head.appendChild(apple);
+    }catch(e){}
+  }
+  /* try custom icon.png first */
+  const img=new Image();
+  img.onload=()=>{
+    try{
+      /* center-crop to square 512×512 so any image works */
+      const c=document.createElement('canvas');c.width=c.height=512;
+      const x=c.getContext('2d');
+      const s=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,512,512);
+      installManifest(c.toDataURL('image/png'));
+    }catch(e){installManifest(fallbackIcon())}
+  };
+  img.onerror=()=>installManifest(fallbackIcon());
+  img.src='icon.png';
+})();
+
+/* ================= BACKUP / RESTORE PROGRESS ================= */
+$('backupBtn').addEventListener('click',()=>{
+  const data=JSON.stringify({app:'BUILDER_MODE',version:1,exported:new Date().toISOString(),state:S},null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`builder-mode-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('💾 Backup downloaded! Keep it safe or send it to your other device.');
+  speak('Progress backed up! Now your hard work is extra safe! 💾',3400);
+});
+$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
+$('restoreFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      const st=data.state||data; /* accept raw state too */
+      if(!st.checks&&!st.notes)throw new Error('not a valid backup');
+      if(!confirm('Restore this backup? It will REPLACE the progress currently on this device.'))return;
+      S={...load(),...st};
+      save();renderAll();updateTimerUI();updateVoiceBtn();
+      toast('📥 Progress restored successfully!');
+      speak('Welcome back! All your progress is right here! ✨',3400);
+    }catch(err){toast('⚠️ That file is not a valid BUILDER MODE backup.')}
+    e.target.value='';
+  };
+  r.readAsText(f);
+});
+
+/* ================= INIT ================= */
+$('todayDate').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+renderAll();updateTimerUI();updateVoiceBtn();updateMotionBtn();
+setTimeout(()=>{
+  const first=!S.visited;
+  l2dState('idle'); /* start breathing as soon as the widget exists */
+  if(first){S.visited=true;save();setChibi('waving',3000);speak("Hi! I'm Yui, your build buddy! Welcome to BUILDER MODE! 🚀",5200)}
+  else{setChibi('waving',2400);speak("Welcome back! Let's build something today! 🚀",4200)}
+  setTimeout(()=>speak(progressMsg(metrics().pct),4600),6500);
+},700);
+</script>
+
+<!-- Live2D anime assistant -->
+<script src="https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js"></script>
+<script>
+L2Dwidget.init({
+  "model": {
+    "jsonPath": "https://cdn.jsdelivr.net/gh/evrstr/live2d-widget-models/live2d_evrstr/koharu/model.json"
+  },
+  "display": {
+    "position": "right",
+    "width": 130,
+    "height": 240,
+    "hOffset": 30,
+    "vOffset": 0
+  },
+  "mobile": {
+    "show": true,
+    "scale": 0.5,
+    "motion": true
+  },
+  "react": {
+    "opacityDefault": 1,
+    "opacityOnHover": 1
+  }
+});
+</script>
+</body>
+</html>
